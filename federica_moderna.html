@@ -1,0 +1,3606 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEDERICA · Editorial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,900&family=DM+Sans:wght@300;400;500;600&family=Josefin+Sans:wght@100;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.css"/>
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════ */
+:root {
+  --rosa: #ff4fa3;
+  --rosa-claro: #ffb3da;
+  --rosa-oscuro: #d63384;
+  --morado: #7b2cbf;
+  --morado-oscuro: #5a189a;
+  --morado-light: #9d4edd;
+  --blanco: #ffffff;
+  --gris-suave: #fdf5ff;
+  --texto: #2d1b3d;
+  --grad: linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%);
+  --grad-soft: linear-gradient(135deg, #fff0f8 0%, #f3e8ff 100%);
+  --bg-main: #ffffff;
+  --bg-soft: #fdf5ff;
+  --text-main: #2d1b3d;
+  --card-bg: rgba(255,255,255,0.9);
+  --border-color: rgba(123,44,191,0.15);
+  /* ✦ Paleta Dorada - Eternidad & Elegancia */
+  --dorado-suave: #dfc27d;
+  --dorado-brillante: #fcf6ba;
+  --dorado-oscuro: #aa771c;
+  --dorado-grad: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c);
+}
+
+[data-theme="dark"] {
+  --bg-main: #140020;
+  --bg-soft: #1e0035;
+  --text-main: #f0e6ff;
+  --card-bg: rgba(40,5,70,0.9);
+  --border-color: rgba(255,79,163,0.25);
+  --gris-suave: #1e0035;
+  --blanco: #140020;
+  --texto: #f0e6ff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f3e8ff; }
+::-webkit-scrollbar-thumb { background: var(--grad); border-radius: 10px; }
+
+/* ══════════════════════════════════════════
+   CANVAS PÉTALOS (fondo global)
+══════════════════════════════════════════ */
+#petals-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 4px 30px rgba(123,44,191,0.12);
+}
+[data-theme="dark"] nav.scrolled {
+  background: rgba(20,0,32,0.95);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 3px;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+nav.scrolled .nav-links a { color: var(--morado); }
+[data-theme="dark"] nav.scrolled .nav-links a { color: var(--rosa-claro); }
+.nav-links a:hover { opacity: 0.7; }
+
+/* THEME TOGGLE */
+.theme-toggle {
+  background: var(--grad);
+  border: none;
+  border-radius: 50px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(255,79,163,0.35);
+}
+.theme-toggle:hover { transform: scale(1.05); }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { display:block; width:25px; height:2px; background:white; transition:0.3s; border-radius:2px; }
+nav.scrolled .hamburger span { background: var(--morado); }
+[data-theme="dark"] nav.scrolled .hamburger span { background: var(--rosa-claro); }
+
+/* ══════════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════════ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(20,0,40,0.98);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color:white; text-decoration:none; font-size:1.4rem; letter-spacing:3px; text-transform:uppercase; font-family:'Playfair Display',serif; }
+.mobile-menu-close { position:absolute; top:25px; right:25px; font-size:1.8rem; color:white; cursor:pointer; background:none; border:none; }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #2d0050 0%, #7b2cbf 40%, #ff4fa3 100%);
+  z-index: 0;
+}
+.hero-overlay { position:absolute; inset:0; background:rgba(20,0,40,0.35); z-index:1; }
+.hero-shape-1 {
+  position:absolute; width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,79,163,0.3) 0%,transparent 70%);
+  top:-100px; right:-100px; animation:float1 8s ease-in-out infinite; z-index:1;
+}
+.hero-shape-2 {
+  position:absolute; width:400px; height:400px; border-radius:50%;
+  background:radial-gradient(circle,rgba(157,78,221,0.4) 0%,transparent 70%);
+  bottom:-80px; left:-80px; animation:float2 10s ease-in-out infinite; z-index:1;
+}
+.hero-particles { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.particle { position:absolute; border-radius:50%; background:rgba(255,255,255,0.6); animation:sparkle 4s ease-in-out infinite; }
+
+@keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,20px) scale(1.1)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-30px) scale(0.9)} }
+@keyframes sparkle { 0%,100%{opacity:0;transform:scale(0)} 50%{opacity:1;transform:scale(1)} }
+
+.hero-content {
+  position:relative; z-index:2; text-align:center; color:white; padding:20px; max-width:900px;
+}
+.hero-tag {
+  display:inline-block; padding:6px 22px; border:1px solid rgba(255,255,255,0.5);
+  border-radius:50px; font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:24px; backdrop-filter:blur(10px); background:rgba(255,255,255,0.1);
+  animation:fadeDown 1s ease forwards;
+}
+.hero-name {
+  font-family:'Playfair Display',serif; font-size:clamp(4rem,10vw,8rem); font-weight:700;
+  line-height:1; letter-spacing:8px; text-transform:uppercase;
+  animation:fadeUp 1.2s ease forwards; text-shadow:0 4px 30px rgba(0,0,0,0.3);
+}
+.hero-sub { font-size:0.9rem; letter-spacing:6px; text-transform:uppercase; font-weight:300; margin-top:16px; opacity:0.85; animation:fadeUp 1.4s ease forwards; }
+.hero-divider { width:60px; height:2px; background:var(--grad); margin:24px auto; animation:expandW 1.6s ease forwards; }
+.hero-desc { font-size:1rem; font-weight:300; max-width:500px; margin:0 auto 36px; opacity:0.9; line-height:1.8; animation:fadeUp 1.6s ease forwards; }
+.hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; animation:fadeUp 1.8s ease forwards; }
+
+.scroll-indicator {
+  position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.7); font-size:0.7rem; letter-spacing:2px;
+  animation:bounce 2s ease-in-out infinite;
+}
+.scroll-mouse { width:22px; height:36px; border:2px solid rgba(255,255,255,0.6); border-radius:12px; display:flex; justify-content:center; padding-top:6px; }
+.scroll-dot { width:4px; height:8px; background:white; border-radius:2px; animation:scrollDot 1.5s ease-in-out infinite; }
+@keyframes scrollDot { 0%,100%{transform:translateY(0);opacity:1} 50%{transform:translateY(8px);opacity:0.3} }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:8px; padding:13px 32px; border-radius:50px;
+  font-size:0.82rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  text-decoration:none; transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  border:none; cursor:pointer; position:relative; overflow:hidden;
+}
+/* EFECTO BRILLO RECORRIENDO EL BOTÓN */
+.btn::before {
+  content:'';
+  position:absolute;
+  top:0; left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform:skewX(-15deg);
+  transition:0.6s;
+}
+.btn:hover::before { left:150%; }
+.btn::after {
+  content:''; position:absolute; inset:0;
+  background:rgba(255,255,255,0.08);
+  transform:translateX(-100%) skewX(-15deg); transition:0.5s;
+}
+.btn:hover::after { transform:translateX(100%) skewX(-15deg); }
+
+.btn-primary { background:var(--grad); color:white; box-shadow:0 8px 30px rgba(255,79,163,0.4); }
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(255,79,163,0.5); }
+.btn-outline { background:rgba(255,255,255,0.1); color:white; border:1.5px solid rgba(255,255,255,0.5); backdrop-filter:blur(10px); }
+.btn-outline:hover { background:rgba(255,255,255,0.2); transform:translateY(-3px); }
+.btn-grad { background:var(--grad); color:white; box-shadow:0 6px 25px rgba(123,44,191,0.35); }
+.btn-grad:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(123,44,191,0.45); }
+.btn-soft { background:var(--grad-soft); color:var(--morado); border:1.5px solid rgba(123,44,191,0.2); }
+.btn-soft:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(123,44,191,0.2); }
+
+/* ══════════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════════ */
+section { padding:90px 6%; position:relative; z-index:1; }
+.section-tag {
+  display:inline-block; padding:4px 18px; border-radius:50px;
+  background:linear-gradient(135deg,rgba(255,79,163,0.1),rgba(123,44,191,0.1));
+  border:1px solid rgba(123,44,191,0.2); font-size:0.72rem; letter-spacing:3px;
+  text-transform:uppercase; color:var(--morado); margin-bottom:14px;
+}
+[data-theme="dark"] .section-tag { color:var(--rosa-claro); border-color:rgba(255,79,163,0.3); }
+.section-title {
+  font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem);
+  color:var(--text-main); margin-bottom:12px; line-height:1.2;
+}
+.section-title span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.section-divider { width:50px; height:3px; background:var(--grad); border-radius:3px; margin:16px 0; }
+.section-divider.center { margin:16px auto; }
+.section-subtitle { font-size:0.95rem; color:#888; font-weight:300; line-height:1.8; max-width:600px; }
+[data-theme="dark"] .section-subtitle { color:#c0a0e0; }
+
+/* ══════════════════════════════════════════
+   SOBRE ELLA
+══════════════════════════════════════════ */
+.sobre {
+  background:var(--bg-soft);
+  overflow:hidden;
+}
+.sobre::before {
+  content:'FEDERICA'; position:absolute;
+  font-family:'Playfair Display',serif; font-size:14rem; font-weight:700;
+  color:rgba(123,44,191,0.04); top:50%; left:50%;
+  transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none; letter-spacing:20px;
+}
+.sobre-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:70px;
+  align-items:center; max-width:1100px; margin:0 auto;
+}
+.sobre-img-placeholder {
+  width:100%; aspect-ratio:3/4; border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,79,163,0.15) 0%,rgba(123,44,191,0.2) 100%);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:12px; color:var(--morado); font-size:0.85rem;
+  letter-spacing:2px; border:2px dashed rgba(123,44,191,0.25);
+  text-transform:uppercase; position:relative; overflow:hidden;
+}
+.sobre-img-placeholder img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; border-radius:28px; }
+.sobre-badge {
+  position:absolute; bottom:-20px; right:-20px; width:120px; height:120px;
+  background:var(--grad); border-radius:50%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; color:white; text-align:center;
+  box-shadow:0 10px 40px rgba(255,79,163,0.4); font-size:0.65rem; letter-spacing:1px; text-transform:uppercase;
+}
+.sobre-badge strong { font-size:1.8rem; font-family:'Playfair Display',serif; display:block; }
+.sobre-stats { display:flex; gap:30px; margin:30px 0; }
+.stat { text-align:center; }
+.stat-num { font-family:'Playfair Display',serif; font-size:2rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; font-weight:700; }
+.stat-label { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:#999; margin-top:2px; }
+.sobre-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.tag-chip { padding:6px 16px; border-radius:50px; font-size:0.78rem; font-weight:500; background:linear-gradient(135deg,rgba(255,79,163,0.08),rgba(123,44,191,0.08)); border:1px solid rgba(123,44,191,0.15); color:var(--morado); }
+[data-theme="dark"] .tag-chip { color:var(--rosa-claro); border-color:rgba(255,79,163,0.25); }
+
+/* ══════════════════════════════════════════
+   CARRUSEL ORIGINAL
+══════════════════════════════════════════ */
+.carrusel-section { background:var(--bg-main); }
+.carrusel-section .section-header { text-align:center; margin-bottom:50px; }
+.swiper { width:100%; padding-bottom:50px !important; }
+.swiper-slide {
+  width:300px; border-radius:25px; overflow:hidden; aspect-ratio:2/3;
+  background:linear-gradient(135deg,rgba(255,79,163,0.1),rgba(123,44,191,0.15));
+  position:relative; transition:transform 0.3s;
+}
+.swiper-slide:hover { transform:scale(1.03); }
+.swiper-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+.slide-placeholder {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:10px; color:var(--morado); font-size:0.8rem;
+  letter-spacing:2px; text-transform:uppercase; text-align:center; padding:20px;
+}
+.slide-num { font-family:'Playfair Display',serif; font-size:3rem; color:rgba(123,44,191,0.3); }
+.slide-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(to top,rgba(45,27,61,0.8) 0%,transparent 100%);
+  padding:30px 20px 20px; color:white;
+}
+.slide-label { font-size:0.78rem; letter-spacing:2px; opacity:0.7; text-transform:uppercase; }
+.slide-title { font-family:'Playfair Display',serif; font-size:1.2rem; margin-top:4px; }
+.swiper-pagination-bullet-active { background:var(--rosa) !important; }
+.swiper-button-next, .swiper-button-prev {
+  color:var(--rosa) !important; background:white; width:44px !important; height:44px !important;
+  border-radius:50%; box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.swiper-button-next::after, .swiper-button-prev::after { font-size:16px !important; }
+
+/* ══════════════════════════════════════════
+   GALERÍA DIVINA 3D COVERFLOW
+══════════════════════════════════════════ */
+.galeria-divina {
+  background: linear-gradient(135deg, #1a0030 0%, #2d0050 50%, #1a0030 100%);
+  padding: 90px 0;
+  overflow: hidden;
+  position: relative;
+}
+.galeria-divina::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,79,163,0.15) 0%,transparent 70%);
+}
+.galeria-divina .section-header { text-align:center; margin-bottom:60px; padding:0 6%; }
+.galeria-divina .section-title { color:white; }
+.galeria-divina .section-subtitle { color:rgba(255,255,255,0.55); margin:0 auto; }
+.galeria-divina .section-tag { background:rgba(255,79,163,0.15); border-color:rgba(255,79,163,0.3); color:var(--rosa-claro); }
+
+.swiper-3d { padding: 50px 0 70px !important; }
+.swiper-3d .swiper-slide {
+  width: 300px !important;
+  height: 420px !important;
+  border-radius: 25px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255,79,163,0.2), rgba(123,44,191,0.3));
+  aspect-ratio: unset;
+  position: relative;
+  transition: none;
+}
+.swiper-3d .swiper-slide::after {
+  content:'';
+  position:absolute; bottom:-30px; left:5%; right:5%; height:30px;
+  background: radial-gradient(ellipse, rgba(255,79,163,0.25) 0%, transparent 70%);
+  filter:blur(8px);
+}
+.swiper-3d .swiper-slide img { width:100%; height:100%; object-fit:cover; }
+.slide-3d-placeholder {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:10px; color:rgba(255,255,255,0.5); font-size:0.78rem;
+  letter-spacing:2px; text-transform:uppercase; text-align:center; padding:20px;
+}
+.slide-3d-num { font-family:'Playfair Display',serif; font-size:4rem; color:rgba(255,79,163,0.2); }
+.slide-3d-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(to top,rgba(20,0,40,0.9) 0%,transparent 100%);
+  padding:30px 20px 20px; color:white;
+  transform:translateY(30px); opacity:0; transition:all 0.4s ease;
+}
+.swiper-3d .swiper-slide-active .slide-3d-overlay { transform:translateY(0); opacity:1; }
+.slide-3d-title { font-family:'Playfair Display',serif; font-size:1.1rem; }
+.slide-3d-sub { font-size:0.72rem; letter-spacing:2px; opacity:0.6; text-transform:uppercase; margin-top:4px; }
+
+/* ══════════════════════════════════════════
+   VIDEO ESPECIAL
+══════════════════════════════════════════ */
+.video-section {
+  background:linear-gradient(135deg,#1a0030 0%,#2d0050 50%,#1a0030 100%);
+  position:relative; overflow:hidden;
+}
+.video-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,79,163,0.15) 0%,transparent 70%);
+}
+.video-section .section-title { color:white; }
+.video-section .section-subtitle { color:rgba(255,255,255,0.6); }
+.video-section .section-divider { background:var(--grad); }
+.video-section .section-tag { background:rgba(255,79,163,0.15); border-color:rgba(255,79,163,0.3); color:var(--rosa-claro); }
+.video-section .section-header { text-align:center; margin-bottom:50px; }
+.video-wrap {
+  max-width:900px; margin:0 auto; position:relative;
+  border-radius:25px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 0 1px rgba(255,79,163,0.2);
+}
+.video-placeholder {
+  width:100%; aspect-ratio:16/9;
+  background:linear-gradient(135deg,rgba(255,79,163,0.1) 0%,rgba(123,44,191,0.2) 100%);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:16px; color:rgba(255,255,255,0.7);
+}
+.video-placeholder iframe { width:100%; aspect-ratio:16/9; border:none; }
+.play-btn-big {
+  width:80px; height:80px; background:var(--grad); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:2rem;
+  cursor:pointer; animation:pulse 2s ease-in-out infinite; text-decoration:none;
+}
+@keyframes pulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(255,79,163,0.4); }
+  50% { box-shadow:0 0 0 20px rgba(255,79,163,0); }
+}
+.video-placeholder-text { font-size:0.8rem; letter-spacing:3px; text-transform:uppercase; opacity:0.6; }
+.video-glow { position:absolute; inset:-2px; background:var(--grad); border-radius:27px; z-index:-1; opacity:0.4; filter:blur(15px); }
+
+/* ══════════════════════════════════════════
+   GALERÍA GRID
+══════════════════════════════════════════ */
+.galeria-section { background:var(--bg-soft); }
+.galeria-section .section-header { text-align:center; margin-bottom:50px; }
+.grid-galeria {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  max-width:1100px; margin:0 auto;
+}
+.grid-item {
+  border-radius:20px; overflow:hidden; position:relative; cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,79,163,0.08),rgba(123,44,191,0.12));
+}
+.grid-item:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+.grid-item:nth-child(4) { grid-column:span 2; }
+.grid-item .gi-inner {
+  width:100%; height:100%; min-height:200px;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:8px; color:var(--morado); font-size:0.8rem;
+  letter-spacing:2px; text-transform:uppercase; text-align:center; padding:20px; aspect-ratio:1;
+}
+.grid-item:nth-child(1) .gi-inner { aspect-ratio:auto; min-height:400px; }
+.grid-item:nth-child(4) .gi-inner { aspect-ratio:auto; }
+.grid-item img { width:100%; height:100%; object-fit:cover; display:block; }
+.grid-num { font-family:'Playfair Display',serif; font-size:3rem; color:rgba(123,44,191,0.2); }
+.grid-hover {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,79,163,0.85),rgba(123,44,191,0.85));
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:8px; color:white; opacity:0; transition:0.4s;
+}
+.grid-item:hover .grid-hover { opacity:1; }
+.grid-hover-icon { font-size:2rem; }
+.grid-hover-text { font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; }
+
+/* ══════════════════════════════════════════
+   MOMENTOS DE FEDERICA (NUEVA SECCIÓN)
+══════════════════════════════════════════ */
+.momentos-section {
+  background: var(--bg-main);
+  padding: 90px 6%;
+}
+.momentos-section .section-header { text-align:center; margin-bottom:60px; }
+.momentos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.momento-card {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, rgba(255,79,163,0.1), rgba(123,44,191,0.18));
+  border: 1px solid var(--border-color);
+}
+.momento-card:nth-child(1) { grid-column: span 2; aspect-ratio: 16/9; }
+.momento-card:nth-child(5) { grid-column: span 2; aspect-ratio: 16/9; }
+
+.momento-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
+.momento-card:hover img { transform:scale(1.07); }
+
+.momento-placeholder {
+  width:100%; height:100%; min-height:250px;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  gap:10px; color:var(--morado); font-size:0.78rem; letter-spacing:2px; text-transform:uppercase;
+  text-align:center; padding:20px;
+}
+[data-theme="dark"] .momento-placeholder { color: var(--rosa-claro); }
+.momento-num { font-family:'Playfair Display',serif; font-size:3.5rem; color:rgba(123,44,191,0.15); }
+[data-theme="dark"] .momento-num { color:rgba(255,79,163,0.15); }
+
+.momento-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(20,0,40,0.85) 0%, rgba(20,0,40,0.2) 50%, transparent 100%);
+  display:flex; flex-direction:column; justify-content:flex-end; padding:28px;
+  transition:all 0.4s ease;
+}
+.momento-quote {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(0.9rem,1.5vw,1.15rem); color:white; line-height:1.5;
+  transform:translateY(10px); opacity:0; transition:all 0.4s ease 0.1s;
+}
+.momento-card:hover .momento-quote { transform:translateY(0); opacity:1; }
+.momento-label { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-top:8px; }
+.momento-sparkle {
+  position:absolute; top:18px; right:18px; font-size:1.4rem;
+  opacity:0; transition:all 0.3s ease; transform:scale(0.5) rotate(-30deg);
+}
+.momento-card:hover .momento-sparkle { opacity:1; transform:scale(1) rotate(0deg); }
+
+/* ══════════════════════════════════════════
+   40 BOTONES DE VIDEOS (NUEVA SECCIÓN)
+══════════════════════════════════════════ */
+.videos-section {
+  background: var(--bg-soft);
+  padding: 90px 6%;
+}
+.videos-section .section-header { text-align:center; margin-bottom:60px; }
+
+/* INSTRUCCIONES CLARAS */
+.videos-instrucciones {
+  max-width: 800px; margin: 0 auto 50px;
+  padding: 24px 30px;
+  background: linear-gradient(135deg, rgba(255,79,163,0.08), rgba(123,44,191,0.08));
+  border-radius: 16px;
+  border: 1px dashed rgba(123,44,191,0.3);
+  text-align: center;
+}
+.videos-instrucciones h4 { color: var(--morado); font-size:0.9rem; margin-bottom:10px; }
+[data-theme="dark"] .videos-instrucciones h4 { color:var(--rosa-claro); }
+.videos-instrucciones code {
+  background: rgba(123,44,191,0.1); padding:3px 10px; border-radius:6px;
+  font-family:monospace; font-size:0.82rem; color:var(--rosa-oscuro);
+}
+[data-theme="dark"] .videos-instrucciones code { color:var(--rosa-claro); }
+
+/* GRUPOS DE BOTONES */
+.videos-grupo { margin-bottom: 50px; }
+.videos-grupo-titulo {
+  font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--text-main);
+  margin-bottom:6px; display:flex; align-items:center; gap:10px;
+}
+.videos-grupo-sub { font-size:0.82rem; color:#999; margin-bottom:22px; }
+[data-theme="dark"] .videos-grupo-sub { color:#c0a0e0; }
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+/* BOTÓN VIDEO BASE */
+.vbtn {
+  display:flex; align-items:center; gap:12px; padding:14px 18px;
+  border-radius:16px; font-size:0.82rem; font-weight:600; letter-spacing:0.5px;
+  text-decoration:none; transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  border:1.5px solid transparent; cursor:pointer; position:relative; overflow:hidden;
+  color:white;
+}
+/* EFECTO BRILLO */
+.vbtn::before {
+  content:''; position:absolute; top:0; left:-100%; width:60%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  transform:skewX(-15deg); transition:0.7s;
+}
+.vbtn:hover::before { left:150%; }
+.vbtn:hover { transform:translateY(-4px); }
+.vbtn-icon { font-size:1.3rem; flex-shrink:0; }
+.vbtn-text { flex:1; line-height:1.3; }
+.vbtn-label { font-size:0.68rem; letter-spacing:1.5px; text-transform:uppercase; opacity:0.7; display:block; }
+.vbtn-title { font-size:0.88rem; font-weight:600; display:block; }
+.vbtn-arrow { font-size:0.9rem; opacity:0.7; margin-left:auto; transition:transform 0.3s; }
+.vbtn:hover .vbtn-arrow { transform:translateX(4px); }
+
+/* COLORES DE BOTONES */
+.vb-1  { background:linear-gradient(135deg,#ff4fa3,#ff1493); box-shadow:0 6px 20px rgba(255,79,163,0.4); }
+.vb-2  { background:linear-gradient(135deg,#7b2cbf,#5a189a); box-shadow:0 6px 20px rgba(123,44,191,0.4); }
+.vb-3  { background:linear-gradient(135deg,#ff6b35,#ff4fa3); box-shadow:0 6px 20px rgba(255,107,53,0.35); }
+.vb-4  { background:linear-gradient(135deg,#9d4edd,#7b2cbf); box-shadow:0 6px 20px rgba(157,78,221,0.4); }
+.vb-5  { background:linear-gradient(135deg,#e91e8c,#9d4edd); box-shadow:0 6px 20px rgba(233,30,140,0.35); }
+.vb-6  { background:linear-gradient(135deg,#2d1b3d,#7b2cbf); box-shadow:0 6px 20px rgba(45,27,61,0.35); }
+.vb-7  { background:linear-gradient(135deg,#ff1493,#7b2cbf); box-shadow:0 6px 20px rgba(255,20,147,0.4); }
+.vb-8  { background:linear-gradient(135deg,#c0392b,#e91e8c); box-shadow:0 6px 20px rgba(192,57,43,0.35); }
+.vb-9  { background:linear-gradient(135deg,#8e44ad,#ff4fa3); box-shadow:0 6px 20px rgba(142,68,173,0.4); }
+.vb-10 { background:linear-gradient(135deg,#d63384,#7b2cbf); box-shadow:0 6px 20px rgba(214,51,132,0.35); }
+.vb-11 { background:linear-gradient(135deg,#ff4fa3,#c0392b); box-shadow:0 6px 20px rgba(255,79,163,0.35); }
+.vb-12 { background:linear-gradient(135deg,#6c3483,#e91e8c); box-shadow:0 6px 20px rgba(108,52,131,0.4); }
+.vb-13 { background:linear-gradient(135deg,#ff69b4,#9d4edd); box-shadow:0 6px 20px rgba(255,105,180,0.4); }
+.vb-14 { background:linear-gradient(135deg,#7b2cbf,#ff4fa3); box-shadow:0 6px 20px rgba(123,44,191,0.35); }
+.vb-15 { background:linear-gradient(135deg,#1a0030,#9d4edd); box-shadow:0 6px 20px rgba(26,0,48,0.4); }
+.vb-16 { background:linear-gradient(135deg,#ff4fa3,#9d4edd); border:1.5px solid rgba(255,79,163,0.4); box-shadow:0 6px 20px rgba(255,79,163,0.25); }
+.vb-17 { background:linear-gradient(135deg,#5a189a,#e91e8c); box-shadow:0 6px 20px rgba(90,24,154,0.4); }
+.vb-18 { background:linear-gradient(135deg,#e91e8c,#ff6b35); box-shadow:0 6px 20px rgba(233,30,140,0.35); }
+.vb-19 { background:linear-gradient(135deg,#9d4edd,#ff1493); box-shadow:0 6px 20px rgba(157,78,221,0.4); }
+.vb-20 { background:linear-gradient(135deg,#ff4fa3,#2d1b3d); box-shadow:0 6px 20px rgba(255,79,163,0.3); }
+/* Repite paleta con leve variación para 21-40 */
+.vb-21 { background:linear-gradient(160deg,#ff4fa3,#ff1493); box-shadow:0 6px 20px rgba(255,79,163,0.4); }
+.vb-22 { background:linear-gradient(160deg,#7b2cbf,#5a189a); box-shadow:0 6px 20px rgba(123,44,191,0.4); }
+.vb-23 { background:linear-gradient(160deg,#ff6b35,#ff4fa3); box-shadow:0 6px 20px rgba(255,107,53,0.35); }
+.vb-24 { background:linear-gradient(160deg,#9d4edd,#7b2cbf); box-shadow:0 6px 20px rgba(157,78,221,0.4); }
+.vb-25 { background:linear-gradient(160deg,#e91e8c,#9d4edd); box-shadow:0 6px 20px rgba(233,30,140,0.35); }
+.vb-26 { background:linear-gradient(160deg,#2d1b3d,#7b2cbf); box-shadow:0 6px 20px rgba(45,27,61,0.35); }
+.vb-27 { background:linear-gradient(160deg,#ff1493,#7b2cbf); box-shadow:0 6px 20px rgba(255,20,147,0.4); }
+.vb-28 { background:linear-gradient(160deg,#c0392b,#e91e8c); box-shadow:0 6px 20px rgba(192,57,43,0.35); }
+.vb-29 { background:linear-gradient(160deg,#8e44ad,#ff4fa3); box-shadow:0 6px 20px rgba(142,68,173,0.4); }
+.vb-30 { background:linear-gradient(160deg,#d63384,#7b2cbf); box-shadow:0 6px 20px rgba(214,51,132,0.35); }
+.vb-31 { background:linear-gradient(110deg,#ff4fa3,#ff1493); box-shadow:0 6px 20px rgba(255,79,163,0.4); }
+.vb-32 { background:linear-gradient(110deg,#7b2cbf,#5a189a); box-shadow:0 6px 20px rgba(123,44,191,0.4); }
+.vb-33 { background:linear-gradient(110deg,#ff69b4,#9d4edd); box-shadow:0 6px 20px rgba(255,105,180,0.4); }
+.vb-34 { background:linear-gradient(110deg,#9d4edd,#7b2cbf); box-shadow:0 6px 20px rgba(157,78,221,0.4); }
+.vb-35 { background:linear-gradient(110deg,#1a0030,#9d4edd); box-shadow:0 6px 20px rgba(26,0,48,0.4); }
+.vb-36 { background:linear-gradient(110deg,#5a189a,#e91e8c); box-shadow:0 6px 20px rgba(90,24,154,0.4); }
+.vb-37 { background:linear-gradient(110deg,#e91e8c,#ff6b35); box-shadow:0 6px 20px rgba(233,30,140,0.35); }
+.vb-38 { background:linear-gradient(110deg,#9d4edd,#ff1493); box-shadow:0 6px 20px rgba(157,78,221,0.4); }
+.vb-39 { background:linear-gradient(110deg,#ff4fa3,#2d1b3d); box-shadow:0 6px 20px rgba(255,79,163,0.3); }
+.vb-40 { background:linear-gradient(110deg,#d63384,#9d4edd); box-shadow:0 6px 20px rgba(214,51,132,0.4); }
+
+/* ══════════════════════════════════════════
+   NETFLIX PREMIUM — VIDEOS
+══════════════════════════════════════════ */
+.netflix-section {
+  background: #0a0010;
+  padding: 90px 4%;
+  position: relative;
+  z-index: 1;
+}
+.netflix-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.netflix-title-block { display: flex; flex-direction: column; gap: 6px; }
+.netflix-badge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 4px;
+  background: var(--grad);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: white;
+  width: fit-content;
+}
+.netflix-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: white;
+  letter-spacing: 3px;
+}
+.netflix-title span {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.netflix-count {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 2px;
+}
+.netflix-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,79,163,0.25);
+  border-radius: 50px;
+  padding: 10px 20px;
+  min-width: 280px;
+  transition: 0.3s;
+}
+.netflix-search-bar:focus-within {
+  border-color: rgba(255,79,163,0.6);
+  background: rgba(255,79,163,0.07);
+  box-shadow: 0 0 20px rgba(255,79,163,0.1);
+}
+.netflix-search-bar input {
+  background: none; border: none; outline: none;
+  color: white; font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem; width: 100%;
+}
+.netflix-search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+.netflix-search-icon { color: rgba(255,79,163,0.7); font-size: 1rem; }
+.netflix-load-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 26px; border-radius: 50px;
+  background: var(--grad); color: white;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 1px;
+  border: none; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 8px 25px rgba(255,79,163,0.35);
+  font-family: 'DM Sans', sans-serif;
+}
+.netflix-load-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(255,79,163,0.5); }
+#videoFileInput { display: none; }
+.netflix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+  min-height: 200px;
+}
+.netflix-empty {
+  grid-column: 1/-1; text-align: center;
+  padding: 80px 20px; color: rgba(255,255,255,0.2);
+  font-size: 0.9rem; letter-spacing: 2px;
+}
+.netflix-empty .empty-icon { font-size: 4rem; margin-bottom: 16px; display: block; }
+.ncard {
+  border-radius: 14px; overflow: hidden;
+  background: #1a0030; border: 1px solid rgba(255,79,163,0.1);
+  cursor: pointer; transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  position: relative; aspect-ratio: 16/10;
+}
+.ncard:hover {
+  transform: scale(1.06) translateY(-6px);
+  border-color: rgba(255,79,163,0.5);
+  box-shadow: 0 20px 50px rgba(255,79,163,0.25), 0 0 0 1px rgba(255,79,163,0.2);
+  z-index: 10;
+}
+.ncard-thumb { width:100%; height:100%; object-fit:cover; display:block; transition: filter 0.3s; }
+.ncard:hover .ncard-thumb { filter: brightness(0.5); }
+.ncard-placeholder {
+  width:100%; height:100%;
+  background: linear-gradient(135deg, #1a0030 0%, #3d1060 100%);
+  display:flex; align-items:center; justify-content:center; font-size:2.5rem;
+}
+.ncard-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  background: linear-gradient(to top, rgba(10,0,16,0.95) 0%, transparent 100%);
+  padding: 30px 14px 14px;
+  transform: translateY(8px); opacity:0; transition: all 0.35s;
+}
+.ncard:hover .ncard-overlay { opacity:1; transform:translateY(0); }
+.ncard-play {
+  position:absolute; top:50%; left:50%;
+  transform: translate(-50%,-50%) scale(0.7);
+  width:52px; height:52px; background:rgba(255,79,163,0.9);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; color:white; opacity:0; transition: all 0.35s;
+  box-shadow: 0 0 30px rgba(255,79,163,0.6);
+}
+.ncard:hover .ncard-play { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.ncard-name { font-size:0.78rem; font-weight:600; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0.5px; }
+.ncard-meta { font-size:0.65rem; color:rgba(255,79,163,0.8); letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+.ncard-num { position:absolute; top:10px; left:12px; font-family:'Playfair Display',serif; font-size:0.7rem; color:rgba(255,255,255,0.35); letter-spacing:1px; }
+.netflix-pagination {
+  display:flex; justify-content:center; align-items:center;
+  gap:10px; margin-top:40px; flex-wrap:wrap;
+}
+.npag-btn {
+  padding:8px 18px; border-radius:50px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,79,163,0.2);
+  color:rgba(255,255,255,0.6); font-size:0.78rem; cursor:pointer; transition:0.3s;
+  font-family:'Poppins',sans-serif;
+}
+.npag-btn:hover, .npag-btn.active {
+  background:var(--grad); color:white; border-color:transparent;
+  box-shadow:0 6px 20px rgba(255,79,163,0.3);
+}
+.npag-info { font-size:0.72rem; color:rgba(255,255,255,0.3); letter-spacing:1px; }
+.video-modal {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.96); z-index:9999;
+  align-items:center; justify-content:center;
+  backdrop-filter:blur(10px);
+}
+.video-modal.open { display:flex; }
+.video-modal-inner { position:relative; max-width:92vw; max-height:92vh; width:1000px; }
+.video-modal video { width:100%; max-height:80vh; border-radius:18px; box-shadow:0 0 80px rgba(255,79,163,0.3); outline:none; }
+.video-modal-close {
+  position:absolute; top:-44px; right:0;
+  background:none; border:none; color:white; font-size:1.8rem;
+  cursor:pointer; opacity:0.7; transition:0.3s;
+}
+.video-modal-close:hover { opacity:1; transform:rotate(90deg); }
+.video-modal-title { color:white; font-size:0.9rem; letter-spacing:2px; text-align:center; margin-top:14px; opacity:0.7; }
+
+/* ══════════════════════════════════════════
+   REPRODUCTOR MÚSICA MEJORADO
+══════════════════════════════════════════ */
+.player-load-btn {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin:10px 16px; padding:9px; border-radius:12px;
+  background:rgba(255,79,163,0.12); border:1px dashed rgba(255,79,163,0.35);
+  color:rgba(255,79,163,0.9); font-size:0.75rem; letter-spacing:1px;
+  cursor:pointer; transition:0.3s; font-family:'Poppins',sans-serif;
+  text-transform:uppercase;
+}
+.player-load-btn:hover { background:rgba(255,79,163,0.22); border-color:rgba(255,79,163,0.6); }
+#audioFolderInput { display:none; }
+.player-shuffle-btn {
+  background:none; border:none; color:rgba(255,255,255,0.5);
+  cursor:pointer; font-size:1rem; transition:0.3s; border-radius:50%;
+  width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+}
+.player-shuffle-btn.active { color:var(--rosa); }
+.player-shuffle-btn:hover { color:white; background:rgba(255,255,255,0.1); }
+
+/* ══════════════════════════════════════════
+   REDES SOCIALES
+══════════════════════════════════════════ */
+.redes-section {
+  background:linear-gradient(135deg,var(--texto) 0%,#3d1a6e 100%);
+  position:relative; overflow:hidden; text-align:center;
+}
+[data-theme="dark"] .redes-section { background:linear-gradient(135deg,#0d0015 0%,#2d0050 100%); }
+.redes-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 50%,rgba(255,79,163,0.12) 0%,transparent 60%);
+}
+.redes-section .section-title { color:white; }
+.redes-section .section-subtitle { color:rgba(255,255,255,0.55); margin:0 auto 50px; }
+.redes-section .section-divider { margin:16px auto; }
+.redes-grid { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-bottom:50px; position:relative; }
+.red-card {
+  display:flex; flex-direction:column; align-items:center; gap:12px; padding:30px 36px;
+  border-radius:24px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px); text-decoration:none; color:white;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1); min-width:140px;
+}
+.red-card:hover {
+  background:rgba(255,255,255,0.13); transform:translateY(-8px);
+  border-color:rgba(255,79,163,0.4); box-shadow:0 20px 50px rgba(255,79,163,0.2);
+}
+.red-icon { font-size:2.2rem; width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:18px; background:var(--grad); box-shadow:0 8px 25px rgba(255,79,163,0.4); }
+.red-name { font-size:0.85rem; font-weight:600; letter-spacing:1px; }
+.red-handle { font-size:0.72rem; opacity:0.6; letter-spacing:0.5px; }
+.redes-cta { position:relative; }
+
+/* ══════════════════════════════════════════
+   REPRODUCTOR DE MÚSICA FLOTANTE
+══════════════════════════════════════════ */
+#music-player {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 900;
+  border-radius: 24px;
+  background: rgba(20,0,40,0.88);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,79,163,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,79,163,0.1);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  width: 300px;
+}
+#music-player.minimized { width: 60px; height: 60px; border-radius: 50%; }
+#music-player.minimized .player-body { display:none; }
+#music-player.minimized .player-mini { display:flex !important; }
+
+.player-mini {
+  display:none; width:60px; height:60px; align-items:center; justify-content:center;
+  cursor:pointer; font-size:1.4rem; background:var(--grad);
+  border-radius:50%; box-shadow:0 8px 25px rgba(255,79,163,0.5);
+}
+.player-body { padding:0; }
+.player-header {
+  background:var(--grad); padding:14px 16px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.player-title-row { display:flex; align-items:center; gap:8px; }
+.player-icon { font-size:1rem; }
+.player-brand { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.9); font-weight:600; }
+.player-minimize { background:rgba(255,255,255,0.2); border:none; color:white; cursor:pointer; border-radius:8px; width:26px; height:26px; font-size:0.9rem; display:flex; align-items:center; justify-content:center; transition:0.3s; }
+.player-minimize:hover { background:rgba(255,255,255,0.35); }
+
+.player-track-area { padding:16px; }
+.player-disc {
+  width:70px; height:70px; border-radius:50%; background:var(--grad);
+  margin:0 auto 12px; display:flex; align-items:center; justify-content:center;
+  font-size:2rem; box-shadow:0 8px 25px rgba(255,79,163,0.4);
+  animation:spinDisc 4s linear infinite; animation-play-state:paused;
+  position:relative;
+}
+.player-disc.playing { animation-play-state:running; }
+.player-disc::after {
+  content:''; position:absolute; width:20px; height:20px; border-radius:50%;
+  background:rgba(20,0,40,0.8); inset:0; margin:auto;
+}
+@keyframes spinDisc { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+.player-song-name {
+  text-align:center; color:white; font-size:0.88rem; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player-artist { text-align:center; color:rgba(255,255,255,0.5); font-size:0.72rem; margin-top:2px; }
+
+/* BARRA DE PROGRESO */
+.player-progress-area { padding:0 16px 8px; }
+.player-bar-track {
+  width:100%; height:4px; background:rgba(255,255,255,0.15); border-radius:4px;
+  cursor:pointer; position:relative;
+}
+.player-bar-fill {
+  height:100%; border-radius:4px; background:var(--grad); width:0%;
+  transition:width 0.5s linear; pointer-events:none;
+}
+.player-times { display:flex; justify-content:space-between; color:rgba(255,255,255,0.4); font-size:0.65rem; margin-top:4px; }
+
+/* CONTROLES */
+.player-controls { display:flex; align-items:center; justify-content:center; gap:14px; padding:8px 16px 14px; }
+.pctrl {
+  background:none; border:none; color:rgba(255,255,255,0.7); cursor:pointer;
+  font-size:1.1rem; transition:all 0.3s; border-radius:50%; width:36px; height:36px;
+  display:flex; align-items:center; justify-content:center;
+}
+.pctrl:hover { color:white; background:rgba(255,255,255,0.1); transform:scale(1.1); }
+.pctrl-play {
+  background:var(--grad); color:white; width:44px; height:44px; font-size:1.2rem;
+  box-shadow:0 6px 20px rgba(255,79,163,0.4);
+}
+.pctrl-play:hover { transform:scale(1.12); box-shadow:0 10px 30px rgba(255,79,163,0.55); }
+
+/* VOLUMEN */
+.player-volume { display:flex; align-items:center; gap:8px; padding:0 16px 14px; }
+.vol-icon { color:rgba(255,255,255,0.5); font-size:0.85rem; }
+.vol-slider {
+  flex:1; height:3px; appearance:none; background:rgba(255,255,255,0.15); border-radius:4px; cursor:pointer;
+}
+.vol-slider::-webkit-slider-thumb { appearance:none; width:12px; height:12px; border-radius:50%; background:var(--rosa); cursor:pointer; }
+
+/* PLAYLIST */
+.player-playlist { border-top:1px solid rgba(255,255,255,0.08); max-height:140px; overflow-y:auto; }
+.pl-item {
+  display:flex; align-items:center; gap:10px; padding:9px 16px; cursor:pointer;
+  transition:0.3s; font-size:0.78rem; color:rgba(255,255,255,0.6);
+}
+.pl-item:hover { background:rgba(255,79,163,0.1); color:white; }
+.pl-item.active { color:var(--rosa); }
+.pl-num { font-size:0.68rem; opacity:0.4; width:14px; text-align:center; }
+.pl-name { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-icon { font-size:0.75rem; }
+
+/* NOTA YOUTUBE */
+.player-yt-note {
+  padding:10px 16px 14px;
+  font-size:0.68rem; color:rgba(255,255,255,0.4); text-align:center; line-height:1.6;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.player-yt-note a { color:var(--rosa-claro); text-decoration:none; }
+
+/* ══════════════════════════════════════════
+   FRASE DORADA — ETERNIDAD & ELEGANCIA
+══════════════════════════════════════════ */
+.eternidad-section {
+  padding: 120px 6%;
+  background: radial-gradient(ellipse at center, #1c1016 0%, #050505 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.eternidad-section::before {
+  content: 'FEDERICA';
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18rem;
+  font-weight: 600;
+  color: rgba(191,149,63,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 15px;
+}
+.eternidad-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  background: var(--dorado-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 30px;
+  animation: fadeIn 2s ease;
+}
+.eternidad-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  background: var(--dorado-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 40px;
+  animation: fadeIn 2.5s ease;
+}
+.eternidad-divider {
+  width: 80px; height: 1px;
+  background: var(--dorado-grad);
+  margin: 0 auto 40px;
+  opacity: 0.6;
+}
+.eternidad-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  line-height: 1.7;
+  color: var(--dorado-suave);
+  max-width: 750px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+.eternidad-stars {
+  margin-top: 36px;
+  font-size: 0.9rem;
+  letter-spacing: 6px;
+  color: var(--dorado-oscuro);
+  opacity: 0.7;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  background:#0d0015; color:rgba(255,255,255,0.6);
+  text-align:center; padding:60px 6% 30px; position:relative; overflow:hidden; z-index:1;
+}
+footer::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad); }
+.footer-logo {
+  font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700;
+  background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; letter-spacing:6px; margin-bottom:8px;
+}
+.footer-tagline { font-size:0.78rem; letter-spacing:4px; text-transform:uppercase; margin-bottom:30px; opacity:0.5; }
+.footer-divider { width:100%; height:1px; background:rgba(255,255,255,0.06); margin:30px 0; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.footer-copy { font-size:0.78rem; opacity:0.4; }
+.footer-made { font-size:0.78rem; opacity:0.4; }
+.footer-made span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* ══════════════════════════════════════════
+   ANIMATIONS & REVEAL
+══════════════════════════════════════════ */
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes expandW { from{width:0} to{width:60px} }
+
+.reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+.reveal-zoom { opacity:0; transform:scale(0.9); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal-zoom.visible { opacity:1; transform:scale(1); }
+
+/* DELAY HELPERS */
+.delay-1 { transition-delay:0.1s !important; }
+.delay-2 { transition-delay:0.2s !important; }
+.delay-3 { transition-delay:0.3s !important; }
+.delay-4 { transition-delay:0.4s !important; }
+
+/* ══════════════════════════════════════════
+   SPARKLE PARTICLES OVERLAY
+══════════════════════════════════════════ */
+.sparkles-layer {
+  position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;
+}
+.sp {
+  position:absolute; pointer-events:none;
+  border-radius:50%;
+  animation:spFloat linear infinite;
+  opacity:0;
+}
+@keyframes spFloat {
+  0% { opacity:0; transform:translateY(0) scale(0); }
+  20% { opacity:1; }
+  80% { opacity:0.7; }
+  100% { opacity:0; transform:translateY(-120vh) scale(1.5); }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:900px) {
+  .sobre-inner { grid-template-columns:1fr; gap:40px; }
+  .grid-galeria { grid-template-columns:repeat(2,1fr); }
+  .grid-item:nth-child(1) { grid-column:span 2; }
+  .grid-item:nth-child(4) { grid-column:span 2; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .momentos-grid { grid-template-columns:1fr 1fr; }
+  .momento-card:nth-child(1) { grid-column:span 2; }
+  .momento-card:nth-child(5) { grid-column:span 2; }
+}
+@media(max-width:600px) {
+  section { padding:70px 5%; }
+  .grid-galeria { grid-template-columns:1fr; }
+  .grid-item:nth-child(1) { grid-column:span 1; }
+  .grid-item:nth-child(4) { grid-column:span 1; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .videos-grid { grid-template-columns:1fr; }
+  .momentos-grid { grid-template-columns:1fr; }
+  .momento-card:nth-child(1), .momento-card:nth-child(5) { grid-column:span 1; aspect-ratio:3/2; }
+  #music-player { right:14px; bottom:14px; width:260px; }
+}
+/* ══════════════════════════════════════════
+   CARGA DE IMÁGENES DESDE USB
+══════════════════════════════════════════ */
+#img-loader-bar {
+  position: fixed;
+  top: 72px; left: 50%; transform: translateX(-50%);
+  z-index: 2000;
+  background: rgba(10,0,20,0.96);
+  border: 1px solid rgba(255,79,163,0.4);
+  border-radius: 50px;
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 8px 40px rgba(255,79,163,0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+  white-space: nowrap;
+}
+#img-loader-bar.hidden { opacity:0; pointer-events:none; transform:translateX(-50%) translateY(-20px); }
+.img-load-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 20px; border-radius: 50px;
+  background: var(--grad); color: white;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+  border: none; cursor: pointer; transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif; text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(255,79,163,0.35);
+}
+.img-load-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255,79,163,0.5); }
+#imgFileInput { display: none; }
+#img-loader-status {
+  font-size: 0.72rem; color: rgba(255,255,255,0.5);
+  letter-spacing: 1px; font-family: 'DM Sans', sans-serif;
+}
+#img-loader-status.ok { color: rgba(100,255,150,0.8); }
+.img-loader-close {
+  background: none; border: none; color: rgba(255,255,255,0.3);
+  cursor: pointer; font-size: 1rem; padding: 0; transition: 0.3s;
+  line-height: 1;
+}
+.img-loader-close:hover { color: white; }
+
+
+/* ══════════════════════════════════════════
+   MODERNIZACIÓN 2026 — OVERRIDE STYLES
+══════════════════════════════════════════ */
+
+/* Enhanced root variables */
+:root {
+  --rosa: #f0197a;
+  --rosa-claro: #ffb3d9;
+  --rosa-oscuro: #c42275;
+  --morado: #6920b8;
+  --morado-oscuro: #4a0e8f;
+  --morado-light: #9747d4;
+  --grad: linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%);
+  --grad-soft: linear-gradient(135deg, #fff0f8 0%, #f0e8ff 100%);
+  --glass: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,0.12);
+  --transition-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --transition-smooth: cubic-bezier(0.16,1,0.3,1);
+}
+
+/* Scrollbar moderno */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--rosa); border-radius:10px; }
+
+/* ── NAV MODERNO ── */
+nav {
+  padding: 14px 5%;
+  transition: all 0.5s var(--transition-smooth);
+}
+.nav-logo {
+  font-family: 'Josefin Sans', sans-serif !important;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+}
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--grad);
+  transition: right 0.3s ease;
+}
+.nav-links a:hover::after { right: 0; }
+.theme-toggle {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── HERO ENRIQUECIDO ── */
+.hero-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.4em;
+  border-radius: 6px;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd6ee 35%, #f0197a 65%, #9747d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  position: relative;
+}
+.hero-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.5em;
+  font-size: 0.75rem;
+}
+.hero-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  line-height: 1.9;
+}
+.hero-btns { gap: 14px; }
+.btn {
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.18em;
+  font-weight: 400;
+  border-radius: 6px !important;
+  clip-path: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #f0197a 0%, #6920b8 100%);
+}
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 6px;
+}
+
+/* ── SECTION STYLES MODERNOS ── */
+.section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  border-radius: 4px;
+  font-size: 0.68rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+.section-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+/* ── SOBRE MÍ MODERNO ── */
+.sobre {
+  background: var(--bg-soft);
+}
+.sobre-img-placeholder {
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+.sobre-img-placeholder img {
+  border-radius: 15px;
+}
+.sobre-badge {
+  border-radius: 16px;
+  width: 110px; height: 110px;
+}
+.sobre-stats { gap: 40px; }
+.stat-num {
+  font-size: 2.2rem;
+  font-family: 'Playfair Display', serif;
+}
+.stat-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  font-size: 0.65rem;
+}
+.tag-chip {
+  border-radius: 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+}
+
+/* ── SWIPER MODERNO ── */
+.swiper-slide {
+  border-radius: 12px;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  border-radius: 8px !important;
+  background: rgba(255,255,255,0.95) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* ── GALERÍA GRID MODERNA ── */
+.grid-item { border-radius: 12px; }
+.grid-hover { border-radius: 12px; }
+.grid-hover-icon { font-size: 1.5rem; }
+.grid-hover-text {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+}
+
+/* ── MOMENTOS MODERNOS ── */
+.momento-card {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s;
+}
+.momento-card:hover {
+  box-shadow: 0 20px 60px rgba(240,25,122,0.2), 0 8px 24px rgba(0,0,0,0.3);
+  transform: translateY(-6px);
+}
+.momento-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+}
+.momento-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  font-size: 0.62rem;
+}
+
+/* ── NETFLIX MODERNO ── */
+.netflix-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.netflix-badge {
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.25em;
+  border-radius: 4px;
+  font-size: 0.62rem;
+}
+.netflix-search-bar {
+  border-radius: 8px;
+}
+.netflix-search-bar input {
+  font-family: 'DM Sans', sans-serif;
+}
+.netflix-load-btn {
+  border-radius: 8px;
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.15em;
+  font-size: 0.76rem;
+}
+.ncard {
+  border-radius: 10px;
+  transition: all 0.4s var(--transition-smooth);
+}
+.ncard:hover {
+  transform: scale(1.05) translateY(-6px) rotateX(2deg);
+}
+.ncard-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.ncard-meta {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+.ncard-play { border-radius: 50%; }
+.npag-btn {
+  border-radius: 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── BOTONES DE VIDEO MODERNOS ── */
+.vbtn {
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.35s var(--transition-smooth);
+}
+.vbtn-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+}
+.vbtn:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+.videos-grupo-titulo {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+}
+.videos-grupo-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+/* ── ETERNIDAD MODERNA ── */
+.eternidad-ornament {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.6em;
+}
+.eternidad-titulo {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.2em;
+}
+.eternidad-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  line-height: 1.75;
+}
+.eternidad-stars {
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.5em;
+}
+
+/* ── GIZZ REVISTA MODERNA ── */
+.gizz-tab {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  border-radius: 6px;
+  font-size: 0.7rem;
+}
+.gizz-masthead {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.15em;
+}
+.gizz-grid-header {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+}
+.gizz-hl-cat {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  font-size: 0.6rem;
+}
+.gizz-hl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+.gizz-logo-corner {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.4em;
+}
+.gizz-logo-corner span {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.3em;
+}
+.gizz-cover-frame {
+  border-radius: 10px;
+}
+.gizz-photo-item {
+  border-radius: 8px;
+}
+.gizz-upload-zone {
+  border-radius: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+/* ── REPRODUCTOR MODERNO ── */
+#music-player {
+  border-radius: 16px;
+  border: 1px solid rgba(240,25,122,0.2);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(240,25,122,0.08);
+}
+.player-header {
+  border-radius: 16px 16px 0 0;
+}
+.player-brand {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+}
+.player-song-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.player-artist {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+.player-bar-track { border-radius: 4px; height: 3px; }
+.player-bar-fill { border-radius: 4px; }
+.pctrl { border-radius: 8px; }
+.pctrl-play {
+  border-radius: 50%;
+  width: 46px; height: 46px;
+}
+.pl-item {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+}
+.player-load-btn {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  border-radius: 8px;
+}
+
+/* ── FOOTER MODERNO ── */
+footer {
+  background: #08000f;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.25em;
+  font-size: 2.2rem;
+  font-style: italic;
+}
+.footer-copy, .footer-made {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.75rem;
+}
+
+/* ── BARRA IMG LOADER MODERNA ── */
+#img-loader-bar {
+  border-radius: 10px;
+}
+.img-load-btn {
+  border-radius: 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+}
+
+/* ── MOBILE MENU MODERNO ── */
+.mobile-menu a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.4em;
+  font-size: 1.2rem;
+  transition: color 0.3s, letter-spacing 0.3s;
+}
+.mobile-menu a:hover {
+  color: var(--rosa);
+  letter-spacing: 0.55em;
+}
+
+/* ── RED CARDS MODERNAS ── */
+.red-card {
+  border-radius: 16px;
+}
+.red-icon {
+  border-radius: 12px;
+}
+.red-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.red-handle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+/* ── HERO MEJORADO ── */
+.hero-bg {
+  background: linear-gradient(145deg, #1a003a 0%, #6920b8 45%, #f0197a 100%);
+}
+.hero-shape-1 {
+  background: radial-gradient(circle, rgba(240,25,122,0.25) 0%, transparent 70%);
+  width: 700px; height: 700px;
+}
+.hero-shape-2 {
+  background: radial-gradient(circle, rgba(105,32,184,0.35) 0%, transparent 70%);
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+}
+.reveal-left {
+  transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+}
+.reveal-right {
+  transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+}
+
+/* ── SOBRE MÍ MODERN TEXT ── */
+.sobre-inner p.section-subtitle {
+  font-size: 0.96rem;
+  line-height: 1.95;
+}
+
+/* ── SLIDE OVERLAY ── */
+.slide-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  font-size: 0.65rem;
+}
+.slide-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.slide-3d-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+.slide-3d-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+}
+
+/* ── VIDEO SECTION ── */
+.video-wrap { border-radius: 20px; overflow: hidden; }
+
+/* ── GALERIA DIVINA ── */
+.galeria-divina .section-tag {
+  color: rgba(255,179,217,0.9);
+}
+
+/* ── SOBRE SECTION BG ── */
+[data-theme="dark"] .sobre {
+  background: var(--bg-soft);
+}
+
+/* ── NAV SCROLLED REFINADO ── */
+nav.scrolled {
+  background: rgba(255,255,255,0.94);
+  box-shadow: 0 2px 40px rgba(105,32,184,0.1);
+  border-bottom: 1px solid rgba(240,25,122,0.08);
+}
+[data-theme="dark"] nav.scrolled {
+  background: rgba(15,0,28,0.96);
+  border-bottom: 1px solid rgba(240,25,122,0.12);
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  border-radius: 3px;
+  height: 2px;
+}
+
+/* ── SOBRE-BADGE ── */
+.sobre-badge strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+.sobre-badge span {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  font-size: 0.6rem;
+}
+
+/* ══ EXTRA: grid 4 col en pantallas grandes ══ */
+@media (min-width: 1400px) {
+  .netflix-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .videos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+/* ══ Light mode refinements ══ */
+[data-theme="light"] .section-title { color: #1a0030; }
+[data-theme="light"] .section-subtitle { color: #5a3a7a; }
+[data-theme="light"] .galeria-divina .section-title { color: white; }
+
+</style>
+</head>
+<body>
+
+<!-- CANVAS PÉTALOS -->
+
+<!-- ── BARRA FLOTANTE: CARGAR IMÁGENES ── -->
+<div id="img-loader-bar">
+  <button class="img-load-btn" onclick="document.getElementById('imgFileInput').click()">
+    📸 Cargar 30 Imágenes
+  </button>
+  <input type="file" id="imgFileInput" multiple accept="image/*" onchange="loadImagesFromUSB(this)">
+  <span id="img-loader-status">Conecta tu USB y carga las fotos</span>
+  <button class="img-loader-close" onclick="document.getElementById('img-loader-bar').classList.add('hidden')" title="Ocultar">✕</button>
+</div>
+
+<style>
+/* Hero name - entrada cinematográfica */
+.hero-name {
+  animation: heroNameReveal 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0;
+}
+@keyframes heroNameReveal {
+  0% { opacity:0; transform:scale(0.85) translateY(40px); filter:blur(16px); }
+  60% { filter:blur(0px); }
+  100% { opacity:1; transform:scale(1) translateY(0); filter:blur(0); }
+}
+.hero-tag {
+  animation: fadeDown 0.9s 0.2s ease forwards;
+  opacity: 0;
+}
+.hero-sub {
+  animation: fadeUp 0.9s 0.9s ease forwards;
+  opacity: 0;
+}
+.hero-divider {
+  animation: expandW 0.8s 1.1s ease forwards;
+  opacity: 0;
+  width: 0 !important;
+}
+@keyframes expandW {
+  from { width:0; opacity:1; }
+  to { width:60px; opacity:1; }
+}
+.hero-desc {
+  animation: fadeUp 0.9s 1.2s ease forwards;
+  opacity: 0;
+}
+.hero-btns {
+  animation: fadeUp 0.9s 1.4s ease forwards;
+  opacity: 0;
+}
+.scroll-indicator {
+  animation: fadeUp 0.9s 2s ease forwards;
+  opacity: 0;
+}
+</style>
+<canvas id="petals-canvas"></canvas>
+
+<!-- SPARKLES LAYER -->
+<div class="sparkles-layer" id="sparkles-layer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobile()">✕</button>
+  <a href="#inicio" onclick="closeMobile()">Inicio</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre Mí</a>
+  <a href="#galeria" onclick="closeMobile()">Galería</a>
+  <a href="#galeria-divina" onclick="closeMobile()">Galería 3D</a>
+  <a href="#momentos" onclick="closeMobile()">Momentos</a>
+  <a href="#netflix-section" onclick="closeMobile()">Videos</a>
+  <a href="#federica-editorial" onclick="closeMobile()">Editorial</a>
+  <a href="#gizz-revista" onclick="closeMobile()">Revista</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">FEDERICA</div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#sobre">Sobre Mí</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#galeria-divina">3D</a></li>
+    <li><a href="#momentos">Momentos</a></li>
+    <li><a href="#netflix-section">Videos</a></li>
+    <li><a href="#federica-editorial">Editorial</a></li>
+    <li><a href="#gizz-revista">Revista</a></li>
+    <li>
+      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Cambiar modo">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="theme-toggle" id="themeBtnMobile" onclick="toggleTheme()"><span id="themeIconM">☀️</span></button>
+    <div class="hamburger" onclick="openMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-shape-1"></div>
+  <div class="hero-shape-2"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Editorial · Fashion · 2026 ✦</div>
+    <h1 class="hero-name">FEDERICA</h1>
+    <p class="hero-sub">Fashion · Editorial · Lifestyle · Art</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Una presencia que trasciende la lente — donde cada frame es eternidad.</p>
+    <div class="hero-btns">
+      <a href="#galeria" class="btn btn-primary"><span>✦</span> Ver Galería</a>
+      <a href="#netflix-section" class="btn btn-outline"><span>▶</span> Mis Videos</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ─── CARRUSEL CINEMATOGRÁFICO DORADO ─── -->
+<section style="position:relative;z-index:1;padding:0;background:#050505;">
+  <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" style="box-shadow:0 0 60px rgba(0,0,0,0.95);border-top:1px solid rgba(191,149,63,0.25);border-bottom:1px solid rgba(191,149,63,0.25);">
+    <div class="carousel-inner">
+      <div class="carousel-item active" style="height:88vh;overflow:hidden;">
+        <img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="Federica Look 1" onerror="this.style.display='none'" style="object-fit:cover;height:100%;width:100%;filter:brightness(0.75) contrast(1.1);transition:transform 12s linear;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,5,5,0.7) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:80px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;color:white;">
+            <div style="font-size:0.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--dorado-suave);margin-bottom:12px;">✦ Colección 2026 ✦</div>
+            <h2 style="font-style:italic;font-size:clamp(2rem,5vw,4rem);font-weight:300;letter-spacing:4px;text-shadow:0 4px 30px rgba(0,0,0,0.5);">Majestuosidad</h2>
+            <div style="width:50px;height:1px;background:var(--dorado-grad);margin:16px auto;"></div>
+            <p style="font-size:1rem;font-weight:300;letter-spacing:2px;color:var(--dorado-suave);opacity:0.85;">La elegancia es la única belleza que nunca se marchita.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" style="height:88vh;overflow:hidden;">
+        <img src="https://docs.google.com/uc?export=download&id=1X0FKYcSlQNj2cpoqIRUp4Cc1DRPOVCYN" alt="Federica Look 2" onerror="this.style.display='none'" style="object-fit:cover;height:100%;width:100%;filter:brightness(0.75) contrast(1.1);transition:transform 12s linear;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,5,5,0.7) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:80px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;color:white;">
+            <div style="font-size:0.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--dorado-suave);margin-bottom:12px;">✦ Editorial ✦</div>
+            <h2 style="font-style:italic;font-size:clamp(2rem,5vw,4rem);font-weight:300;letter-spacing:4px;text-shadow:0 4px 30px rgba(0,0,0,0.5);">Esencia Divina</h2>
+            <div style="width:50px;height:1px;background:var(--dorado-grad);margin:16px auto;"></div>
+            <p style="font-size:1rem;font-weight:300;letter-spacing:2px;color:var(--dorado-suave);opacity:0.85;">Poder y gracia en cada paso.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" style="height:88vh;overflow:hidden;">
+        <img src="https://docs.google.com/uc?export=download&id=1Wy_g6SQLfpwVFC5W-5NC_vgdDonQhVft" alt="Federica Look 3" onerror="this.style.display='none'" style="object-fit:cover;height:100%;width:100%;filter:brightness(0.75) contrast(1.1);transition:transform 12s linear;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,5,5,0.7) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:80px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;color:white;">
+            <div style="font-size:0.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--dorado-suave);margin-bottom:12px;">✦ Premium ✦</div>
+            <h2 style="font-style:italic;font-size:clamp(2rem,5vw,4rem);font-weight:300;letter-spacing:4px;text-shadow:0 4px 30px rgba(0,0,0,0.5);">Presencia Áurea</h2>
+            <div style="width:50px;height:1px;background:var(--dorado-grad);margin:16px auto;"></div>
+            <p style="font-size:1rem;font-weight:300;letter-spacing:2px;color:var(--dorado-suave);opacity:0.85;">Donde cada instante es eterno.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev" style="opacity:0.7;">
+      <span class="carousel-control-prev-icon" style="filter:sepia(1) saturate(3) hue-rotate(10deg);"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next" style="opacity:0.7;">
+      <span class="carousel-control-next-icon" style="filter:sepia(1) saturate(3) hue-rotate(10deg);"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ─── SOBRE ELLA ─── -->
+<section class="sobre" id="sobre">
+  <div class="sobre-inner">
+    <div class="reveal-left">
+      <div class="sobre-img-wrap">
+        <div class="sobre-img-placeholder">
+          <!-- 📸 COLOCA TU FOTO PRINCIPAL AQUÍ -->
+          <img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="Federica" onerror="this.style.display='none'">
+          <div class="placeholder-text" style="position:relative;z-index:1;text-align:center;">
+            <span style="font-size:3rem;">📸</span>
+            <p>Tu Foto Principal</p>
+          </div>
+        </div>
+        <div class="sobre-badge"><strong>2026</strong><span>Premium</span></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">♡ Sobre Mí</div>
+      <h2 class="section-title">La Esencia de<br><span>Federica</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">Una modelo con presencia única que combina elegancia natural con un estilo editorial sofisticado. Su belleza trasciende las cámaras y cada proyecto que toca se convierte en una obra de arte visual.</p>
+      <p class="section-subtitle" style="margin-top:16px;">Con años de experiencia en el mundo del modelaje, Federica ha desarrollado una identidad visual inconfundible que la distingue en cada pasarela y sesión fotográfica.</p>
+      <div class="sobre-stats">
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Años Exp.</div></div>
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Proyectos</div></div>
+        <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Seguidores</div></div>
+      </div>
+      <div class="sobre-tags">
+        <span class="tag-chip">✦ Editorial</span>
+        <span class="tag-chip">✦ Fashion</span>
+        <span class="tag-chip">✦ Beauty</span>
+        <span class="tag-chip">✦ Lifestyle</span>
+        <span class="tag-chip">✦ Fitness</span>
+      </div>
+      <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#galeria" class="btn btn-grad" style="font-size:0.78rem;padding:11px 26px;">♡ Ver Galería</a>
+        <a href="#netflix-section" class="btn btn-soft" style="font-size:0.78rem;padding:11px 26px;">▶ Mis Videos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CARRUSEL ORIGINAL ─── -->
+<section class="carrusel-section" id="galeria">
+  <div class="section-header reveal">
+    <div class="section-tag" style="display:inline-block">✦ Carrusel Exclusivo</div>
+    <h2 class="section-title">Momentos Únicos</h2>
+    <div class="section-divider center"></div>
+    <p class="section-subtitle" style="margin:0 auto">Cada imagen captura la esencia de Federica, elegancia en estado puro.</p>
+  </div>
+  <div class="swiper mySwiper reveal">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">01</div><span>📸 Foto 1</span></div><div class="slide-overlay"><div class="slide-label">Editorial</div><div class="slide-title">Colección 2026</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1X0FKYcSlQNj2cpoqIRUp4Cc1DRPOVCYN" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">02</div><span>📸 Foto 2</span></div><div class="slide-overlay"><div class="slide-label">Fashion</div><div class="slide-title">Look Premium</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1Wy_g6SQLfpwVFC5W-5NC_vgdDonQhVft" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">03</div><span>📸 Foto 3</span></div><div class="slide-overlay"><div class="slide-label">Beauty</div><div class="slide-title">Sesión Especial</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1nDV4UdG67GO_jPQzQiPXRjXa4WXnvIj1" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">04</div><span>📸 Foto 4</span></div><div class="slide-overlay"><div class="slide-label">Lifestyle</div><div class="slide-title">Momento Íntimo</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1UKCR3XGxONuefn_YjXI8dlk9bkPtsEQb" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">05</div><span>📸 Foto 5</span></div><div class="slide-overlay"><div class="slide-label">Campaign</div><div class="slide-title">Exclusivo</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1WKY1dVznlJMmV44H7q3ttX_1EpFkOtEq" alt="" onerror="this.style.display='none'"><div class="slide-placeholder"><div class="slide-num">06</div><span>📸 Foto 6</span></div><div class="slide-overlay"><div class="slide-label">Art</div><div class="slide-title">Masterpiece</div></div></div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
+
+<!-- ─── GALERÍA DIVINA 3D ─── -->
+<section class="galeria-divina" id="galeria-divina">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ Galería Divina</div>
+    <h2 class="section-title">Galería Divina de <span>Federica</span></h2>
+    <div class="section-divider center"></div>
+    <p class="section-subtitle" style="margin:0 auto">Colección en 3D · Profundidad · Elegancia</p>
+  </div>
+  <div class="swiper swiper-3d mySwiper3D">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">01</div><span>📸 Imagen 1</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Sesión Divina</div><div class="slide-3d-sub">Colección Especial</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1X0FKYcSlQNj2cpoqIRUp4Cc1DRPOVCYN" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">02</div><span>📸 Imagen 2</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Elegancia Pura</div><div class="slide-3d-sub">Editorial 2026</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1Wy_g6SQLfpwVFC5W-5NC_vgdDonQhVft" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">03</div><span>📸 Imagen 3</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Presencia Única</div><div class="slide-3d-sub">Fashion Week</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1nDV4UdG67GO_jPQzQiPXRjXa4WXnvIj1" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">04</div><span>📸 Imagen 4</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Arte Visual</div><div class="slide-3d-sub">Premium</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1UKCR3XGxONuefn_YjXI8dlk9bkPtsEQb" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">05</div><span>📸 Imagen 5</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Divina</div><div class="slide-3d-sub">Exclusivo</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1WKY1dVznlJMmV44H7q3ttX_1EpFkOtEq" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">06</div><span>📸 Imagen 6</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">Inmortal</div><div class="slide-3d-sub">Masterpiece</div></div></div>
+      <div class="swiper-slide"><img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="" onerror="this.style.display='none'"><div class="slide-3d-placeholder"><div class="slide-3d-num">07</div><span>📸 Imagen 7</span></div><div class="slide-3d-overlay"><div class="slide-3d-title">La Diosa</div><div class="slide-3d-sub">Eterno</div></div></div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- ─── VIDEO ESPECIAL ─── -->
+<section class="video-section" id="video">
+
+  <div class="section-header reveal" style="position:relative;">
+    <div class="section-tag">🎬 Video Especial</div>
+    <h2 class="section-title">Contenido Exclusivo</h2>
+    <div class="section-divider center"></div>
+
+    <p class="section-subtitle" 
+    style="margin:0 auto;color:rgba(255,255,255,0.55)">
+    Un vistazo al mundo de Federica, donde cada frame es una obra de arte en movimiento.
+    </p>
+  </div>
+
+  <div class="video-wrap reveal">
+
+    <div class="video-glow"></div>
+
+    <!--
+    ════════════════════════════════════════
+    OPCIÓN A — GOOGLE DRIVE
+    ════════════════════════════════════════
+    -->
+
+    <iframe 
+      src="https://drive.google.com/file/d/1H-VOoJlRKltr0Q724XpS9FlnyEQeHDrs/preview"
+      width="880"
+      height="540"
+      style="border:none;display:block;margin:auto;"
+      allow="autoplay"
+      allowfullscreen>
+    </iframe>
+
+    <!--
+    ════════════════════════════════════════
+    OPCIÓN B — VIDEO MP4 LOCAL
+    Descomentar si usas video propio
+    ════════════════════════════════════════
+
+    <video width="880" height="540" controls style="display:block;margin:auto;" poster="">
+      <source src="tu-video.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+
+    -->
+
+  </div>
+
+</section>
+
+<!-- ─── GALERÍA GRID ─── -->
+<section class="galeria-section">
+  <div class="section-header reveal">
+    <div class="section-tag" style="display:inline-block">✦ Galería Premium</div>
+    <h2 class="section-title">Visión <span>Artística</span></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="grid-galeria reveal">
+    <div class="grid-item"><div class="gi-inner"><img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div class="grid-num">01</div><span style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;">📸 Foto Principal</span></div><div class="grid-hover"><div class="grid-hover-icon">✦</div><div class="grid-hover-text">Ver Imagen</div></div></div>
+    <div class="grid-item"><div class="gi-inner"><img src="https://docs.google.com/uc?export=download&id=1X0FKYcSlQNj2cpoqIRUp4Cc1DRPOVCYN" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div class="grid-num">02</div><span style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;">📸 Foto 2</span></div><div class="grid-hover"><div class="grid-hover-icon">✦</div><div class="grid-hover-text">Ver Imagen</div></div></div>
+    <div class="grid-item"><div class="gi-inner"><img src="https://docs.google.com/uc?export=download&id=1Wy_g6SQLfpwVFC5W-5NC_vgdDonQhVft" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div class="grid-num">03</div><span style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;">📸 Foto 3</span></div><div class="grid-hover"><div class="grid-hover-icon">✦</div><div class="grid-hover-text">Ver Imagen</div></div></div>
+    <div class="grid-item"><div class="gi-inner" style="min-height:220px;"><img src="https://docs.google.com/uc?export=download&id=1nDV4UdG67GO_jPQzQiPXRjXa4WXnvIj1" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div class="grid-num">04</div><span style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;">📸 Foto Panorámica</span></div><div class="grid-hover"><div class="grid-hover-icon">✦</div><div class="grid-hover-text">Ver Imagen</div></div></div>
+    <div class="grid-item"><div class="gi-inner"><img src="https://docs.google.com/uc?export=download&id=1UKCR3XGxONuefn_YjXI8dlk9bkPtsEQb" alt="" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><div class="grid-num">05</div><span style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;">📸 Foto 5</span></div><div class="grid-hover"><div class="grid-hover-icon">✦</div><div class="grid-hover-text">Ver Imagen</div></div></div>
+  </div>
+</section>
+
+<!-- ─── MOMENTOS DE FEDERICA ─── -->
+<section class="momentos-section" id="momentos">
+  <div class="section-header reveal">
+    <div class="section-tag" style="display:inline-block">✦ Momentos</div>
+    <h2 class="section-title">Momentos de <span>Federica</span></h2>
+    <div class="section-divider center"></div>
+    <p class="section-subtitle" style="margin:0 auto">Cada imagen, un universo. Cada mirada, una historia.</p>
+  </div>
+  <div class="momentos-grid">
+    <div class="momento-card reveal delay-1">
+      <img src="https://docs.google.com/uc?export=download&id=1R7eXutW9gvxiS1zN8rnjr7YofsjUNuw" alt="" onerror="this.style.display='none'">
+      <div class="momento-placeholder"><div class="momento-num">01</div><span>📸 Imagen Principal</span></div>
+      <div class="momento-overlay">
+        <div class="momento-sparkle">✨</div>
+        <div class="momento-quote">"Elegancia que trasciende el tiempo"</div>
+        <div class="momento-label">✦ Colección Eterna</div>
+      </div>
+    </div>
+    <div class="momento-card reveal delay-2">
+      <img src="https://docs.google.com/uc?export=download&id=1X0FKYcSlQNj2cpoqIRUp4Cc1DRPOVCYN" alt="" onerror="this.style.display='none'">
+      <div class="momento-placeholder"><div class="momento-num">02</div><span>📸 Imagen 2</span></div>
+      <div class="momento-overlay">
+        <div class="momento-sparkle">💫</div>
+        <div class="momento-quote">"Una presencia que ilumina cada escena"</div>
+        <div class="momento-label">✦ Editorial 2026</div>
+      </div>
+    </div>
+    <div class="momento-card reveal delay-3">
+      <img src="https://docs.google.com/uc?export=download&id=1Wy_g6SQLfpwVFC5W-5NC_vgdDonQhVft" alt="" onerror="this.style.display='none'">
+      <div class="momento-placeholder"><div class="momento-num">03</div><span>📸 Imagen 3</span></div>
+      <div class="momento-overlay">
+        <div class="momento-sparkle">🌸</div>
+        <div class="momento-quote">"La belleza convertida en arte"</div>
+        <div class="momento-label">✦ Premium</div>
+      </div>
+    </div>
+    <div class="momento-card reveal delay-2">
+      <img src="https://docs.google.com/uc?export=download&id=1nDV4UdG67GO_jPQzQiPXRjXa4WXnvIj1" alt="" onerror="this.style.display='none'">
+      <div class="momento-placeholder"><div class="momento-num">04</div><span>📸 Imagen 4</span></div>
+      <div class="momento-overlay">
+        <div class="momento-sparkle">💎</div>
+        <div class="momento-quote">"Donde cada instante es perfección"</div>
+        <div class="momento-label">✦ Fashion</div>
+      </div>
+    </div>
+    <div class="momento-card reveal delay-1">
+      <img src="https://docs.google.com/uc?export=download&id=1UKCR3XGxONuefn_YjXI8dlk9bkPtsEQb" alt="" onerror="this.style.display='none'">
+      <div class="momento-placeholder"><div class="momento-num">05</div><span>📸 Imagen 5</span></div>
+      <div class="momento-overlay">
+        <div class="momento-sparkle">🦋</div>
+        <div class="momento-quote">"El arte de ser irresistible"</div>
+        <div class="momento-label">✦ Eterno</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     40 BOTONES DE VIDEOS
+══════════════════════════════════════════ -->
+<!-- ─── SECCIÓN NETFLIX PREMIUM ─── -->
+<section class="netflix-section" id="netflix-section">
+
+  <!-- MODAL VIDEO -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-inner">
+      <button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+      <video id="modalVideo" controls></video>
+      <div class="video-modal-title" id="modalVideoTitle"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="netflix-header reveal">
+    <div class="netflix-title-block">
+      <span class="netflix-badge">💎 Premium</span>
+      <h2 class="netflix-title">Mis <span>Videos</span></h2>
+      <div class="netflix-count" id="videoCount">0 videos cargados</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+      <!-- BUSCADOR -->
+      <div class="netflix-search-bar">
+        <span class="netflix-search-icon">🔍</span>
+        <input type="text" id="videoSearch" placeholder="Buscar video..." oninput="filterVideos()">
+      </div>
+      <!-- BOTÓN CARGAR -->
+      <button class="netflix-load-btn" onclick="document.getElementById('videoFileInput').click()">
+        <span>📂</span> Cargar Videos desde USB
+      </button>
+      <input type="file" id="videoFileInput" multiple accept="video/*" onchange="loadVideosFromFolder(this)">
+    </div>
+  </div>
+
+  <!-- GRID DE VIDEOS -->
+  <div class="netflix-grid" id="netflixGrid">
+    <div class="netflix-empty">
+      <span class="empty-icon">🎬</span>
+      Haz clic en <strong style="color:rgba(255,79,163,0.8)">📂 Cargar Videos desde USB</strong><br>
+      para mostrar tus 300 videos aquí
+    </div>
+  </div>
+
+  <!-- PAGINACIÓN -->
+  <div class="netflix-pagination" id="netflixPagination"></div>
+
+</section>
+
+<!-- ─── ETERNIDAD & ELEGANCIA ─── -->
+<section class="eternidad-section" id="eternidad">
+  <div class="eternidad-ornament reveal">✦ Esencia Divina ✦</div>
+  <h2 class="eternidad-titulo reveal">Eternidad &amp; Elegancia</h2>
+  <div class="eternidad-divider reveal"></div>
+  <p class="eternidad-quote reveal">"Una diosa no compite, simplemente brilla. Su presencia no se impone, se siente como un susurro de oro en el aire."</p>
+  <div class="eternidad-stars reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+</section>
+
+<!-- ─── FEDERICA EDITORIAL EXCLUSIVA ─── -->
+<section id="federica-editorial" style="position:relative;z-index:1;padding:100px 5% 120px;background:var(--bg-main);overflow:hidden;">
+
+  <!-- Fondo decorativo editorial -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+    <div style="position:absolute;top:-120px;left:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(223,194,125,0.07) 0%,transparent 70%);"></div>
+    <div style="position:absolute;bottom:-100px;right:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,0.06) 0%,transparent 70%);"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1px;height:80%;background:linear-gradient(to bottom,transparent,rgba(223,194,125,0.08),transparent);"></div>
+  </div>
+
+  <!-- Header editorial -->
+  <div class="section-header reveal" style="text-align:center;margin-bottom:70px;">
+    <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <div style="width:50px;height:1px;background:var(--dorado-grad);background:linear-gradient(to right,#bf953f,#fcf6ba);"></div>
+      <div class="section-tag" style="display:inline-block;letter-spacing:4px;text-transform:uppercase;font-size:0.72rem;color:#dfc27d;font-family:'Cormorant Garamond',serif;font-style:italic;">✦ Editorial Exclusiva ✦</div>
+      <div style="width:50px;height:1px;background:linear-gradient(to left,#bf953f,#fcf6ba);"></div>
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;background:var(--dorado-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;text-transform:uppercase;margin-bottom:16px;">FEDERICA</h2>
+    <div style="width:120px;height:1px;background:linear-gradient(to right,transparent,#dfc27d,transparent);margin:0 auto 18px;"></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.25rem);color:var(--dorado-suave);opacity:0.85;letter-spacing:3px;text-transform:uppercase;">Colección privada de fotografías</p>
+  </div>
+
+  <!-- Upload Area -->
+  <div id="fed-upload-area" style="max-width:860px;margin:0 auto 60px;border:1.5px dashed rgba(223,194,125,0.35);border-radius:18px;padding:40px 30px;text-align:center;cursor:pointer;transition:all 0.35s ease;background:rgba(223,194,125,0.03);" 
+       ondragover="fedDragOver(event)" ondragleave="fedDragLeave(event)" ondrop="fedDrop(event)" onclick="document.getElementById('fed-file-input').click()">
+    <input type="file" id="fed-file-input" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none;" onchange="fedHandleFiles(this.files)">
+    <div style="font-size:2.5rem;margin-bottom:14px;opacity:0.6;">✦</div>
+    <p style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#dfc27d;letter-spacing:2px;margin-bottom:8px;">Arrastra tus fotografías aquí</p>
+    <p style="font-size:0.82rem;color:var(--text-main);opacity:0.45;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;">JPG · PNG · WEBP</p>
+    <button onclick="event.stopPropagation();document.getElementById('fed-file-input').click()" style="background:linear-gradient(135deg,#bf953f,#dfc27d,#aa771c);border:none;padding:12px 32px;border-radius:50px;color:#140020;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 20px rgba(223,194,125,0.3);transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      ✦ Subir Imágenes
+    </button>
+  </div>
+
+  <!-- Gallery Container -->
+  <div id="fed-gallery" style="max-width:1300px;margin:0 auto;">
+
+    <!-- Portada principal -->
+    <div id="fed-cover-wrap" style="margin-bottom:20px;display:none;">
+      <div id="fed-cover" class="fed-card" style="position:relative;width:100%;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,0.5);aspect-ratio:16/7;background:#1e0035;" onclick="fedOpenLightbox(0)">
+        <img id="fed-cover-img" src="" alt="Portada Editorial" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease,filter 0.6s ease;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,0,32,0.75) 0%,transparent 55%);pointer-events:none;"></div>
+        <div style="position:absolute;bottom:0;left:0;padding:30px 40px;">
+          <div style="font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:#dfc27d;font-family:'Josefin Sans',sans-serif;margin-bottom:8px;">✦ Portada Editorial</div>
+          <div style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.8rem);color:white;letter-spacing:3px;font-style:italic;">Federica</div>
+        </div>
+        <div class="fed-overlay-shine"></div>
+      </div>
+    </div>
+
+    <!-- Grid dinámico de fotos -->
+    <div id="fed-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"></div>
+
+    <!-- Placeholder vacío -->
+    <div id="fed-empty" style="text-align:center;padding:60px 20px;opacity:0.3;">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--text-main);letter-spacing:2px;">Tu galería editorial aparecerá aquí</p>
+      <p style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;margin-top:10px;color:#dfc27d;opacity:0.6;">Sube fotografías para comenzar</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LIGHTBOX EDITORIAL ─── -->
+<div id="fed-lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,0,20,0.97);align-items:center;justify-content:center;flex-direction:column;" onclick="fedCloseLightbox(event)">
+  <button onclick="fedCloseLightbox()" style="position:absolute;top:24px;right:32px;background:none;border:none;color:white;font-size:2rem;cursor:pointer;opacity:0.6;transition:0.3s;line-height:1;z-index:10001;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">✕</button>
+  <button onclick="fedLightboxNav(-1)" style="position:absolute;left:24px;top:50%;transform:translateY(-50%);background:rgba(223,194,125,0.15);border:1px solid rgba(223,194,125,0.3);color:#dfc27d;font-size:1.6rem;width:52px;height:52px;border-radius:50%;cursor:pointer;transition:0.3s;z-index:10001;" onmouseover="this.style.background='rgba(223,194,125,0.3)'" onmouseout="this.style.background='rgba(223,194,125,0.15)'">‹</button>
+  <button onclick="fedLightboxNav(1)" style="position:absolute;right:24px;top:50%;transform:translateY(-50%);background:rgba(223,194,125,0.15);border:1px solid rgba(223,194,125,0.3);color:#dfc27d;font-size:1.6rem;width:52px;height:52px;border-radius:50%;cursor:pointer;transition:0.3s;z-index:10001;" onmouseover="this.style.background='rgba(223,194,125,0.3)'" onmouseout="this.style.background='rgba(223,194,125,0.15)'">›</button>
+  <div style="max-width:90vw;max-height:88vh;display:flex;align-items:center;justify-content:center;">
+    <img id="fed-lightbox-img" src="" alt="" style="max-width:90vw;max-height:85vh;object-fit:contain;border-radius:10px;box-shadow:0 40px 100px rgba(0,0,0,0.8);animation:fedLightboxIn 0.3s ease;">
+  </div>
+  <div style="margin-top:20px;text-align:center;">
+    <span id="fed-lightbox-count" style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(223,194,125,0.6);letter-spacing:3px;font-size:0.9rem;"></span>
+  </div>
+</div>
+
+<style>
+/* ─── FEDERICA EDITORIAL STYLES ─── */
+@keyframes fedLightboxIn {
+  from { opacity:0; transform:scale(0.94); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes fedCardReveal {
+  from { opacity:0; transform:translateY(30px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+.fed-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  background: #1e0035;
+  animation: fedCardReveal 0.5s ease both;
+}
+.fed-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease, filter 0.55s ease;
+}
+.fed-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.08) contrast(1.03);
+}
+.fed-card:hover {
+  box-shadow: 0 16px 50px rgba(223,194,125,0.22), 0 4px 20px rgba(0,0,0,0.5);
+  transform: translateY(-4px);
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+.fed-card-inner {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(20,0,32,0.65) 0%, transparent 50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.fed-card:hover .fed-card-inner { opacity: 1; }
+
+.fed-overlay-shine {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+#fed-upload-area:hover {
+  border-color: rgba(223,194,125,0.65);
+  background: rgba(223,194,125,0.055);
+}
+#fed-upload-area.drag-over {
+  border-color: #dfc27d;
+  background: rgba(223,194,125,0.1);
+  transform: scale(1.01);
+}
+
+/* Responsive grid */
+@media (max-width: 900px) {
+  #fed-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 560px) {
+  #fed-grid { grid-template-columns: 1fr !important; }
+  #fed-cover { aspect-ratio: 4/3 !important; }
+}
+</style>
+
+<script>
+/* ─── FEDERICA EDITORIAL JS ─── */
+(function(){
+  let fedImages = [];
+  let fedCurrentIndex = 0;
+
+  window.fedHandleFiles = function(files) {
+    const validTypes = ['image/jpeg','image/png','image/webp'];
+    const newFiles = Array.from(files).filter(f => validTypes.includes(f.type));
+    newFiles.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        fedImages.push(e.target.result);
+        fedRenderGallery();
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  window.fedDragOver = function(e) {
+    e.preventDefault();
+    document.getElementById('fed-upload-area').classList.add('drag-over');
+  };
+  window.fedDragLeave = function() {
+    document.getElementById('fed-upload-area').classList.remove('drag-over');
+  };
+  window.fedDrop = function(e) {
+    e.preventDefault();
+    document.getElementById('fed-upload-area').classList.remove('drag-over');
+    fedHandleFiles(e.dataTransfer.files);
+  };
+
+  window.fedRenderGallery = function() {
+    const empty = document.getElementById('fed-empty');
+    const coverWrap = document.getElementById('fed-cover-wrap');
+    const coverImg = document.getElementById('fed-cover-img');
+    const grid = document.getElementById('fed-grid');
+
+    if (fedImages.length === 0) {
+      empty.style.display = 'block';
+      coverWrap.style.display = 'none';
+      grid.innerHTML = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+
+    // Portada = primera imagen
+    coverImg.src = fedImages[0];
+    coverWrap.style.display = 'block';
+
+    // Grid de las demás
+    grid.innerHTML = '';
+    const rest = fedImages.slice(1);
+    rest.forEach((src, i) => {
+      const realIdx = i + 1;
+      const aspectOptions = ['aspect-ratio:3/4','aspect-ratio:4/3','aspect-ratio:1/1'];
+      const asp = i % 3 === 1 ? aspectOptions[1] : (i % 5 === 0 ? aspectOptions[0] : aspectOptions[2]);
+      const delay = (i * 0.07).toFixed(2);
+
+      const card = document.createElement('div');
+      card.className = 'fed-card';
+      card.style.cssText = `${asp};animation-delay:${delay}s;`;
+      card.onclick = () => fedOpenLightbox(realIdx);
+      card.innerHTML = `
+        <img src="${src}" alt="Foto editorial ${realIdx}" loading="lazy">
+        <div class="fed-card-inner"></div>
+        <div class="fed-overlay-shine"></div>
+      `;
+      grid.appendChild(card);
+    });
+  };
+
+  window.fedOpenLightbox = function(idx) {
+    fedCurrentIndex = idx;
+    const lb = document.getElementById('fed-lightbox');
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    fedUpdateLightbox();
+  };
+
+  window.fedCloseLightbox = function(e) {
+    if (e && e.target !== document.getElementById('fed-lightbox') && !e.target.closest('button')) return;
+    if (e && e.target.tagName === 'IMG') return;
+    document.getElementById('fed-lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.fedLightboxNav = function(dir) {
+    fedCurrentIndex = (fedCurrentIndex + dir + fedImages.length) % fedImages.length;
+    fedUpdateLightbox();
+  };
+
+  function fedUpdateLightbox() {
+    const img = document.getElementById('fed-lightbox-img');
+    const count = document.getElementById('fed-lightbox-count');
+    img.style.opacity = '0';
+    img.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+      img.src = fedImages[fedCurrentIndex];
+      img.style.transition = 'opacity 0.3s, transform 0.3s';
+      img.style.opacity = '1';
+      img.style.transform = 'scale(1)';
+    }, 120);
+    count.textContent = `${fedCurrentIndex + 1}  ·  ${fedImages.length}`;
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('fed-lightbox').style.display !== 'flex') return;
+    if (e.key === 'ArrowRight') fedLightboxNav(1);
+    if (e.key === 'ArrowLeft')  fedLightboxNav(-1);
+    if (e.key === 'Escape')     { document.getElementById('fed-lightbox').style.display='none'; document.body.style.overflow=''; }
+  });
+})();
+</script>
+
+<!-- ══════════════════════════════════════════
+     GIZZ REVISTA – 4 EDICIONES TEMPORADA
+     ══════════════════════════════════════════ -->
+<section id="gizz-revista" style="position:relative;z-index:1;padding:100px 0 0;overflow:hidden;background:var(--bg-main);">
+
+  <!-- HEADER GIZZ -->
+  <div style="text-align:center;padding:0 5% 70px;position:relative;">
+    <div style="display:inline-flex;align-items:center;gap:16px;margin-bottom:24px;">
+      <div style="width:60px;height:1px;background:linear-gradient(to right,transparent,#dfc27d);"></div>
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.8rem;letter-spacing:5px;color:#dfc27d;text-transform:uppercase;">Colección Completa</span>
+      <div style="width:60px;height:1px;background:linear-gradient(to left,transparent,#dfc27d);"></div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,8rem);font-weight:700;letter-spacing:12px;line-height:1;color:transparent;-webkit-text-stroke:2px #dfc27d;margin-bottom:10px;text-transform:uppercase;">GIZZ</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--text-main);opacity:0.55;letter-spacing:4px;">Editorial · Cuatro Estaciones · Federica</p>
+    
+    <!-- Season tabs -->
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:44px;">
+      <button class="gizz-tab active" data-season="verano" onclick="gizzShowSeason('verano',this)">☀️ VERANO · ELLAS</button>
+      <button class="gizz-tab" data-season="primavera" onclick="gizzShowSeason('primavera',this)">🌸 PRIMAVERA · ÉCLAT</button>
+      <button class="gizz-tab" data-season="otono" onclick="gizzShowSeason('otono',this)">🍂 OTOÑO · ÂME</button>
+      <button class="gizz-tab" data-season="invierno" onclick="gizzShowSeason('invierno',this)">❄️ INVIERNO · ORBIS</button>
+    </div>
+  </div>
+
+  <!-- ── VERANO · ELLAS ── -->
+  <div class="gizz-season" id="season-verano" style="display:block;">
+    <div class="gizz-season-bg" style="background:linear-gradient(160deg,#0a1628 0%,#1a3a5c 40%,#c8860a 100%);"></div>
+    <div class="gizz-magazine-wrap">
+      <!-- Portada -->
+      <div class="gizz-cover-area">
+        <div class="gizz-masthead" style="color:#f5c842;">ELLAS</div>
+        <div class="gizz-cover-frame" id="cover-verano" onclick="gizzUploadCover('verano')">
+          <input type="file" id="file-cover-verano" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadCover(this,'verano')">
+          <img id="img-cover-verano" src="" style="display:none;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" alt="Portada Verano">
+          <div class="gizz-cover-placeholder" id="ph-cover-verano">
+            <div style="font-size:3rem;opacity:0.3;margin-bottom:12px;">☀️</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;opacity:0.5;font-size:1.1rem;">Portada Verano</p>
+            <p style="font-size:0.72rem;letter-spacing:2px;opacity:0.35;text-transform:uppercase;margin-top:8px;">Clic para subir</p>
+          </div>
+          <div class="gizz-cover-overlay" style="background:linear-gradient(to top,rgba(10,22,40,0.85) 0%,transparent 55%);">
+            <div class="gizz-cover-meta">
+              <div style="font-size:0.65rem;letter-spacing:4px;color:#f5c842;text-transform:uppercase;margin-bottom:6px;">✦ Edición Especial Verano</div>
+              <div style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);color:white;font-style:italic;">Viajes que inspiran</div>
+            </div>
+          </div>
+        </div>
+        <div class="gizz-headlines" style="--hl:#f5c842;">
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f5c842;">DESTINOS</span><span class="gizz-hl-title">Venecia, Nueva York, París & El Cairo</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f5c842;">MODA</span><span class="gizz-hl-title">Looks que conquistan cada ciudad</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f5c842;">FEDERICA</span><span class="gizz-hl-title">La modelo que el mundo quiere ver</span></div>
+        </div>
+      </div>
+      <!-- Grid editorial -->
+      <div class="gizz-grid-area">
+        <div class="gizz-grid-header" style="color:#f5c842;">Galería Editorial · Verano</div>
+        <div class="gizz-upload-zone" id="zone-verano" ondragover="gizzDragOver(event)" ondragleave="gizzDragLeave(event)" ondrop="gizzDrop(event,'verano')" onclick="document.getElementById('files-verano').click()">
+          <input type="file" id="files-verano" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadGrid(this.files,'verano')">
+          <span style="font-size:1.5rem;opacity:0.4;">☀️</span>
+          <p style="opacity:0.5;font-size:0.82rem;letter-spacing:2px;font-family:'Cormorant Garamond',serif;font-style:italic;">Arrastra o sube fotos de verano</p>
+        </div>
+        <div class="gizz-photo-grid" id="grid-verano"></div>
+      </div>
+    </div>
+    <div class="gizz-logo-corner" style="color:#f5c842;border-color:rgba(245,200,66,0.3);">EDITORIAL<br><span>GIZZ</span></div>
+  </div>
+
+  <!-- ── PRIMAVERA · ÉCLAT ── -->
+  <div class="gizz-season" id="season-primavera" style="display:none;">
+    <div class="gizz-season-bg" style="background:linear-gradient(160deg,#1a0a2e 0%,#6b2d8b 40%,#f472b6 100%);"></div>
+    <div class="gizz-magazine-wrap">
+      <div class="gizz-cover-area">
+        <div class="gizz-masthead" style="color:#f9a8d4;">ÉCLAT</div>
+        <div class="gizz-cover-frame" id="cover-primavera" onclick="gizzUploadCover('primavera')">
+          <input type="file" id="file-cover-primavera" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadCover(this,'primavera')">
+          <img id="img-cover-primavera" src="" style="display:none;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" alt="Portada Primavera">
+          <div class="gizz-cover-placeholder" id="ph-cover-primavera">
+            <div style="font-size:3rem;opacity:0.3;margin-bottom:12px;">🌸</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;opacity:0.5;font-size:1.1rem;">Portada Primavera</p>
+            <p style="font-size:0.72rem;letter-spacing:2px;opacity:0.35;text-transform:uppercase;margin-top:8px;">Clic para subir</p>
+          </div>
+          <div class="gizz-cover-overlay" style="background:linear-gradient(to top,rgba(26,10,46,0.85) 0%,transparent 55%);">
+            <div class="gizz-cover-meta">
+              <div style="font-size:0.65rem;letter-spacing:4px;color:#f9a8d4;text-transform:uppercase;margin-bottom:6px;">✦ Edición Primavera</div>
+              <div style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);color:white;font-style:italic;">Brillo en flor</div>
+            </div>
+          </div>
+        </div>
+        <div class="gizz-headlines" style="--hl:#f9a8d4;">
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f9a8d4;">BELLEZA</span><span class="gizz-hl-title">Colores que despiertan la temporada</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f9a8d4;">MODA</span><span class="gizz-hl-title">Flores, transparencias y luz natural</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#f9a8d4;">FEDERICA</span><span class="gizz-hl-title">El renacimiento de una diosa</span></div>
+        </div>
+      </div>
+      <div class="gizz-grid-area">
+        <div class="gizz-grid-header" style="color:#f9a8d4;">Galería Editorial · Primavera</div>
+        <div class="gizz-upload-zone" id="zone-primavera" ondragover="gizzDragOver(event)" ondragleave="gizzDragLeave(event)" ondrop="gizzDrop(event,'primavera')" onclick="document.getElementById('files-primavera').click()">
+          <input type="file" id="files-primavera" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadGrid(this.files,'primavera')">
+          <span style="font-size:1.5rem;opacity:0.4;">🌸</span>
+          <p style="opacity:0.5;font-size:0.82rem;letter-spacing:2px;font-family:'Cormorant Garamond',serif;font-style:italic;">Arrastra o sube fotos de primavera</p>
+        </div>
+        <div class="gizz-photo-grid" id="grid-primavera"></div>
+      </div>
+    </div>
+    <div class="gizz-logo-corner" style="color:#f9a8d4;border-color:rgba(249,168,212,0.3);">EDITORIAL<br><span>GIZZ</span></div>
+  </div>
+
+  <!-- ── OTOÑO · ÂME ── -->
+  <div class="gizz-season" id="season-otono" style="display:none;">
+    <div class="gizz-season-bg" style="background:linear-gradient(160deg,#0f0a00 0%,#3d1a00 40%,#c45c00 100%);"></div>
+    <div class="gizz-magazine-wrap">
+      <div class="gizz-cover-area">
+        <div class="gizz-masthead" style="color:#fb923c;">ÂME</div>
+        <div class="gizz-cover-frame" id="cover-otono" onclick="gizzUploadCover('otono')">
+          <input type="file" id="file-cover-otono" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadCover(this,'otono')">
+          <img id="img-cover-otono" src="" style="display:none;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" alt="Portada Otoño">
+          <div class="gizz-cover-placeholder" id="ph-cover-otono">
+            <div style="font-size:3rem;opacity:0.3;margin-bottom:12px;">🍂</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;opacity:0.5;font-size:1.1rem;">Portada Otoño</p>
+            <p style="font-size:0.72rem;letter-spacing:2px;opacity:0.35;text-transform:uppercase;margin-top:8px;">Clic para subir</p>
+          </div>
+          <div class="gizz-cover-overlay" style="background:linear-gradient(to top,rgba(15,10,0,0.88) 0%,transparent 55%);">
+            <div class="gizz-cover-meta">
+              <div style="font-size:0.65rem;letter-spacing:4px;color:#fb923c;text-transform:uppercase;margin-bottom:6px;">✦ Edición Otoño</div>
+              <div style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);color:white;font-style:italic;">El alma en calma</div>
+            </div>
+          </div>
+        </div>
+        <div class="gizz-headlines">
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#fb923c;">PROFUNDIDAD</span><span class="gizz-hl-title">Tonos tierra que abrazan el alma</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#fb923c;">ESTILO</span><span class="gizz-hl-title">Capas, texturas y misterio otoñal</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#fb923c;">FEDERICA</span><span class="gizz-hl-title">Una mirada que incendia el otoño</span></div>
+        </div>
+      </div>
+      <div class="gizz-grid-area">
+        <div class="gizz-grid-header" style="color:#fb923c;">Galería Editorial · Otoño</div>
+        <div class="gizz-upload-zone" id="zone-otono" ondragover="gizzDragOver(event)" ondragleave="gizzDragLeave(event)" ondrop="gizzDrop(event,'otono')" onclick="document.getElementById('files-otono').click()">
+          <input type="file" id="files-otono" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadGrid(this.files,'otono')">
+          <span style="font-size:1.5rem;opacity:0.4;">🍂</span>
+          <p style="opacity:0.5;font-size:0.82rem;letter-spacing:2px;font-family:'Cormorant Garamond',serif;font-style:italic;">Arrastra o sube fotos de otoño</p>
+        </div>
+        <div class="gizz-photo-grid" id="grid-otono"></div>
+      </div>
+    </div>
+    <div class="gizz-logo-corner" style="color:#fb923c;border-color:rgba(251,146,60,0.3);">EDITORIAL<br><span>GIZZ</span></div>
+  </div>
+
+  <!-- ── INVIERNO · ORBIS ── -->
+  <div class="gizz-season" id="season-invierno" style="display:none;">
+    <div class="gizz-season-bg" style="background:linear-gradient(160deg,#050510 0%,#0f1a35 40%,#1a3a6b 100%);"></div>
+    <div class="gizz-magazine-wrap">
+      <div class="gizz-cover-area">
+        <div class="gizz-masthead" style="color:#93c5fd;">ORBIS</div>
+        <div class="gizz-cover-frame" id="cover-invierno" onclick="gizzUploadCover('invierno')">
+          <input type="file" id="file-cover-invierno" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadCover(this,'invierno')">
+          <img id="img-cover-invierno" src="" style="display:none;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" alt="Portada Invierno">
+          <div class="gizz-cover-placeholder" id="ph-cover-invierno">
+            <div style="font-size:3rem;opacity:0.3;margin-bottom:12px;">❄️</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;opacity:0.5;font-size:1.1rem;">Portada Invierno</p>
+            <p style="font-size:0.72rem;letter-spacing:2px;opacity:0.35;text-transform:uppercase;margin-top:8px;">Clic para subir</p>
+          </div>
+          <div class="gizz-cover-overlay" style="background:linear-gradient(to top,rgba(5,5,16,0.88) 0%,transparent 55%);">
+            <div class="gizz-cover-meta">
+              <div style="font-size:0.65rem;letter-spacing:4px;color:#93c5fd;text-transform:uppercase;margin-bottom:6px;">✦ Edición Invierno</div>
+              <div style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);color:white;font-style:italic;">El mundo es tuyo</div>
+            </div>
+          </div>
+        </div>
+        <div class="gizz-headlines">
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#93c5fd;">GLAMOUR</span><span class="gizz-hl-title">Elegancia fría que paraliza el mundo</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#93c5fd;">MODA</span><span class="gizz-hl-title">Dorado y hielo: la colección más exclusiva</span></div>
+          <div class="gizz-hl-divider"></div>
+          <div class="gizz-hl-item"><span class="gizz-hl-cat" style="color:#93c5fd;">FEDERICA</span><span class="gizz-hl-title">Conquista el planeta con una sola mirada</span></div>
+        </div>
+      </div>
+      <div class="gizz-grid-area">
+        <div class="gizz-grid-header" style="color:#93c5fd;">Galería Editorial · Invierno</div>
+        <div class="gizz-upload-zone" id="zone-invierno" ondragover="gizzDragOver(event)" ondragleave="gizzDragLeave(event)" ondrop="gizzDrop(event,'invierno')" onclick="document.getElementById('files-invierno').click()">
+          <input type="file" id="files-invierno" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="gizzLoadGrid(this.files,'invierno')">
+          <span style="font-size:1.5rem;opacity:0.4;">❄️</span>
+          <p style="opacity:0.5;font-size:0.82rem;letter-spacing:2px;font-family:'Cormorant Garamond',serif;font-style:italic;">Arrastra o sube fotos de invierno</p>
+        </div>
+        <div class="gizz-photo-grid" id="grid-invierno"></div>
+      </div>
+    </div>
+    <div class="gizz-logo-corner" style="color:#dfc27d;border-color:rgba(223,194,125,0.35);">EDITORIAL<br><span>GIZZ</span></div>
+  </div>
+
+</section>
+
+<!-- GIZZ LIGHTBOX -->
+<div id="gizz-lightbox" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,5,0.96);align-items:center;justify-content:center;" onclick="gizzCloseLB(event)">
+  <button onclick="gizzCloseLB()" style="position:absolute;top:22px;right:28px;background:none;border:none;color:rgba(255,255,255,0.5);font-size:2rem;cursor:pointer;z-index:10001;transition:0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">✕</button>
+  <button onclick="gizzNavLB(-1)" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:1.8rem;width:52px;height:52px;border-radius:50%;cursor:pointer;z-index:10001;transition:0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">‹</button>
+  <button onclick="gizzNavLB(1)" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:1.8rem;width:52px;height:52px;border-radius:50%;cursor:pointer;z-index:10001;transition:0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">›</button>
+  <img id="gizz-lb-img" src="" style="max-width:92vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 40px 100px rgba(0,0,0,0.9);" alt="">
+  <div id="gizz-lb-count" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.35);font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:4px;font-size:0.9rem;"></div>
+</div>
+
+<style>
+/* ── GIZZ REVISTA STYLES ── */
+.gizz-tab {
+  background: transparent;
+  border: 1px solid rgba(223,194,125,0.3);
+  color: rgba(223,194,125,0.6);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+.gizz-tab:hover, .gizz-tab.active {
+  background: linear-gradient(135deg, #bf953f, #dfc27d, #aa771c);
+  border-color: transparent;
+  color: #140020;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(223,194,125,0.3);
+}
+
+.gizz-season {
+  position: relative;
+  padding: 70px 5% 100px;
+  min-height: 80vh;
+  animation: gizzFadeIn 0.5s ease;
+}
+@keyframes gizzFadeIn {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.gizz-season-bg {
+  position: absolute; inset: 0;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.gizz-magazine-wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+}
+
+.gizz-masthead {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 22px;
+  text-shadow: 0 0 40px currentColor;
+}
+
+.gizz-cover-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.gizz-cover-frame:hover {
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.gizz-cover-frame:hover img { transform: scale(1.04); }
+
+.gizz-cover-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: white;
+}
+.gizz-cover-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end;
+  padding: 28px;
+  pointer-events: none;
+}
+.gizz-cover-meta { pointer-events: none; }
+
+.gizz-headlines {
+  margin-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 22px;
+}
+.gizz-hl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 0;
+}
+.gizz-hl-cat {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.gizz-hl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.3;
+}
+.gizz-hl-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+}
+
+.gizz-grid-area { display: flex; flex-direction: column; gap: 18px; }
+
+.gizz-grid-header {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 12px;
+  opacity: 0.85;
+}
+
+.gizz-upload-zone {
+  border: 1.5px dashed rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: white;
+}
+.gizz-upload-zone:hover, .gizz-upload-zone.drag-over {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.04);
+}
+
+.gizz-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gizz-photo-item {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+  animation: gizzFadeIn 0.4s ease both;
+}
+.gizz-photo-item.expanded {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.gizz-photo-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  aspect-ratio: 1;
+}
+.gizz-photo-item.expanded img { aspect-ratio: auto; min-height: 280px; }
+.gizz-photo-item:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.08);
+}
+.gizz-photo-item:hover::after {
+  content: '⛶';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  color: rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.3);
+}
+
+/* Logo esquina */
+.gizz-logo-corner {
+  position: absolute;
+  bottom: 30px;
+  right: 5%;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid;
+  padding: 10px 16px;
+  border-radius: 4px;
+  line-height: 1.4;
+  z-index: 3;
+  opacity: 0.7;
+}
+.gizz-logo-corner span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .gizz-magazine-wrap { grid-template-columns: 1fr; gap: 30px; }
+  .gizz-cover-frame { aspect-ratio: 3/4; max-width: 420px; }
+  .gizz-photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .gizz-photo-grid { grid-template-columns: 1fr; }
+  .gizz-photo-item.expanded { grid-column: span 1; grid-row: span 1; }
+}
+</style>
+
+<script>
+/* ── GIZZ REVISTA JS ── */
+(function(){
+  const gizzData = { verano:[], primavera:[], otono:[], invierno:[] };
+  let gizzActiveSeason = 'verano';
+  let gizzLBIdx = 0;
+
+  window.gizzShowSeason = function(season, btn) {
+    document.querySelectorAll('.gizz-season').forEach(s => s.style.display = 'none');
+    document.getElementById('season-' + season).style.display = 'block';
+    document.querySelectorAll('.gizz-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    gizzActiveSeason = season;
+  };
+
+  window.gizzUploadCover = function(season) {
+    document.getElementById('file-cover-' + season).click();
+  };
+
+  window.gizzLoadCover = function(input, season) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('img-cover-' + season);
+      const ph  = document.getElementById('ph-cover-' + season);
+      img.src = e.target.result;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.gizzDragOver = function(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  };
+  window.gizzDragLeave = function(e) {
+    e.currentTarget.classList.remove('drag-over');
+  };
+  window.gizzDrop = function(e, season) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    gizzLoadGrid(e.dataTransfer.files, season);
+  };
+
+  window.gizzLoadGrid = function(files, season) {
+    Array.from(files).filter(f => f.type.startsWith('image/')).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        gizzData[season].push(ev.target.result);
+        gizzRenderGrid(season);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  window.gizzRenderGrid = function(season) {
+    const grid = document.getElementById('grid-' + season);
+    grid.innerHTML = '';
+    gizzData[season].forEach((src, i) => {
+      const div = document.createElement('div');
+      div.className = 'gizz-photo-item' + (i === 0 ? ' expanded' : '');
+      div.style.animationDelay = (i * 0.06) + 's';
+      div.onclick = () => gizzOpenLB(season, i);
+      div.innerHTML = `<img src="${src}" alt="foto ${i+1}" loading="lazy">`;
+      grid.appendChild(div);
+    });
+  };
+
+  window.gizzOpenLB = function(season, idx) {
+    gizzActiveSeason = season;
+    gizzLBIdx = idx;
+    const lb = document.getElementById('gizz-lightbox');
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    gizzUpdateLB();
+  };
+
+  window.gizzCloseLB = function(e) {
+    if (e && e.target !== document.getElementById('gizz-lightbox') && !e.target.closest('button')) return;
+    if (e && e.target.tagName === 'IMG') return;
+    document.getElementById('gizz-lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.gizzNavLB = function(dir) {
+    const imgs = gizzData[gizzActiveSeason];
+    gizzLBIdx = (gizzLBIdx + dir + imgs.length) % imgs.length;
+    gizzUpdateLB();
+  };
+
+  function gizzUpdateLB() {
+    const imgs = gizzData[gizzActiveSeason];
+    const img = document.getElementById('gizz-lb-img');
+    const cnt = document.getElementById('gizz-lb-count');
+    img.style.opacity = '0';
+    setTimeout(() => {
+      img.src = imgs[gizzLBIdx];
+      img.style.transition = 'opacity 0.3s';
+      img.style.opacity = '1';
+    }, 100);
+    cnt.textContent = (gizzLBIdx + 1) + '  ·  ' + imgs.length;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('gizz-lightbox').style.display !== 'flex') return;
+    if (e.key === 'ArrowRight') gizzNavLB(1);
+    if (e.key === 'ArrowLeft')  gizzNavLB(-1);
+    if (e.key === 'Escape') { document.getElementById('gizz-lightbox').style.display='none'; document.body.style.overflow=''; }
+  });
+})();
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FEDERICA</div>
+  <div class="footer-tagline" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;background:var(--dorado-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:5px;opacity:1;">Fashion · Editorial · Premium · 2026</div>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:24px 0 20px;">
+    <a href="#inicio" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;transition:0.3s;" onmouseover="this.style.color='#dfc27d'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Inicio</a>
+    <a href="#sobre" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;" onmouseover="this.style.color='#dfc27d'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Sobre Mí</a>
+    <a href="#galeria" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;" onmouseover="this.style.color='#dfc27d'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Galería</a>
+    <a href="#netflix-section" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;" onmouseover="this.style.color='#dfc27d'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Videos</a>
+    <a href="#eternidad" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;" onmouseover="this.style.color='#dfc27d'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Esencia</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Federica · Todos los derechos reservados</div>
+    <div class="footer-made">Diseño <span>Premium</span> · Estilo Editorial</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     REPRODUCTOR DE MÚSICA FLOTANTE
+     ══════════════════════════════════════════
+     INSTRUCCIONES DE MÚSICA:
+     Hay 2 maneras de agregar música:
+
+     1) ARCHIVO DE AUDIO (MP3, OGG):
+        Reemplaza "src" en cada objeto de la
+        playlist con la ruta a tu archivo.
+        Ejemplo: src: "musica/cancion1.mp3"
+
+     2) YOUTUBE (recomendado para listas):
+        El reproductor muestra el nombre y te
+        lleva al link de YouTube al hacer click
+        en el nombre de la canción.
+        Agrega el campo: ytLink: "https://www.youtube.com/watch?v=ID"
+
+     PARA LISTAS DE REPRODUCCIÓN DE YOUTUBE:
+        ytLink: "https://www.youtube.com/playlist?list=TU_PLAYLIST_ID"
+══════════════════════════════════════════ -->
+<div id="music-player">
+  <div class="player-mini" onclick="expandPlayer()">♪</div>
+  <div class="player-body">
+    <div class="player-header">
+      <div class="player-title-row">
+        <span class="player-icon">♪</span>
+        <span class="player-brand">Federica · Music</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="player-shuffle-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Aleatorio">🔀</button>
+        <button class="player-minimize" onclick="minimizePlayer()" title="Minimizar">−</button>
+      </div>
+    </div>
+    <!-- BOTÓN CARGAR CARPETA DE AUDIO -->
+    <button class="player-load-btn" onclick="document.getElementById('audioFolderInput').click()">
+      📂 Cargar mis 120 canciones
+    </button>
+    <input type="file" id="audioFolderInput" multiple accept="audio/*" onchange="loadAudioFolder(this)">
+    <div class="player-track-area">
+      <div class="player-disc" id="playerDisc">🌸</div>
+      <div class="player-song-name" id="playerSongName">♡ Carga tus canciones</div>
+      <div class="player-artist" id="playerArtist">Haz clic en 📂 arriba</div>
+    </div>
+    <div class="player-progress-area">
+      <div class="player-bar-track" id="playerBarTrack" onclick="seekAudio(event)">
+        <div class="player-bar-fill" id="playerBarFill"></div>
+      </div>
+      <div class="player-times">
+        <span id="playerCurrentTime">0:00</span>
+        <span id="playerDuration">0:00</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button class="pctrl" onclick="prevTrack()" title="Anterior">⏮</button>
+      <button class="pctrl pctrl-play" id="playBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+      <button class="pctrl" onclick="nextTrack()" title="Siguiente">⏭</button>
+    </div>
+    <div class="player-volume">
+      <span class="vol-icon">🔈</span>
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.7" oninput="setVolume(this.value)">
+      <span class="vol-icon">🔊</span>
+    </div>
+    <div class="player-playlist" id="playerPlaylist">
+      <div style="padding:20px;text-align:center;color:rgba(255,255,255,0.2);font-size:0.75rem;letter-spacing:1px;">
+        🎵 Tu playlist aparecerá aquí
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   SWIPERS
+══════════════════════════════════════════ */
+const swiper = new Swiper('.mySwiper', {
+  slidesPerView: 1.2, spaceBetween: 20, centeredSlides: true, loop: true,
+  pagination: { el: '.swiper-pagination', clickable: true },
+  navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+  autoplay: { delay: 3500, disableOnInteraction: false },
+  breakpoints: { 600:{slidesPerView:2.2}, 900:{slidesPerView:3.2}, 1200:{slidesPerView:4} }
+});
+const swiper3D = new Swiper('.mySwiper3D', {
+  effect: 'coverflow', grabCursor: true, centeredSlides: true,
+  slidesPerView: 'auto', loop: true,
+  coverflowEffect: { rotate: 30, stretch: 0, depth: 200, modifier: 1, slideShadows: true },
+  pagination: { el: '.mySwiper3D .swiper-pagination', clickable: true },
+  autoplay: { delay: 4000, disableOnInteraction: false }
+});
+
+/* ══════════════════════════════════════════
+   NAV SCROLL
+══════════════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ══════════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════════ */
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+/* ══════════════════════════════════════════
+   HERO PARTICLES
+══════════════════════════════════════════ */
+const container = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random() * 6 + 2;
+  p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${Math.random()*3+3}s;`;
+  container.appendChild(p);
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+/* ══════════════════════════════════════════
+   SMOOTH SCROLL
+══════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ══════════════════════════════════════════
+   THEME TOGGLE
+══════════════════════════════════════════ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const newTheme = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', newTheme);
+  localStorage.setItem('federicaTheme', newTheme);
+  const icon = isDark ? '🌙' : '☀️';
+  document.getElementById('themeIcon').textContent = icon;
+  document.getElementById('themeIconM').textContent = icon;
+}
+(function() {
+  const saved = localStorage.getItem('federicaTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  const icon = saved === 'dark' ? '☀️' : '🌙';
+  document.getElementById('themeIcon').textContent = icon;
+  document.getElementById('themeIconM').textContent = icon;
+})();
+
+/* ══════════════════════════════════════════
+   PÉTALOS DE ROSA — CANVAS
+══════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('petals-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function drawPetal(ctx, x, y, r, angle, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(angle);
+    ctx.beginPath(); ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(r*0.5, -r*0.8, r*1.2, -r*0.5, r, 0);
+    ctx.bezierCurveTo(r*1.2, r*0.5, r*0.5, r*0.8, 0, 0);
+    const grad = ctx.createLinearGradient(-r*0.5, 0, r, 0);
+    grad.addColorStop(0, 'rgba(255,79,163,0.85)');
+    grad.addColorStop(0.5, 'rgba(255,182,220,0.7)');
+    grad.addColorStop(1, 'rgba(224,170,255,0.5)');
+    ctx.fillStyle = grad; ctx.fill(); ctx.restore();
+  }
+  function createPetal() {
+    return { x: Math.random()*canvas.width, y: -30, r: Math.random()*12+6,
+      vx: (Math.random()-0.5)*1.2, vy: Math.random()*1.5+0.4,
+      angle: Math.random()*Math.PI*2, va: (Math.random()-0.5)*0.04,
+      alpha: Math.random()*0.5+0.25, wobble: Math.random()*100,
+      wobbleSpeed: Math.random()*0.03+0.01 };
+  }
+  for (let i = 0; i < 18; i++) { const p = createPetal(); p.y = Math.random()*canvas.height; petals.push(p); }
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height); frame++;
+    if (frame % 80 === 0 && petals.length < 30) petals.push(createPetal());
+    petals = petals.filter(p => {
+      p.wobble += p.wobbleSpeed; p.x += p.vx + Math.sin(p.wobble)*0.5;
+      p.y += p.vy; p.angle += p.va;
+      if (p.y > canvas.height + 40) return false;
+      drawPetal(ctx, p.x, p.y, p.r, p.angle, p.alpha); return true;
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ══════════════════════════════════════════
+   SPARKLES
+══════════════════════════════════════════ */
+(function() {
+  const layer = document.getElementById('sparkles-layer');
+  const colors = ['rgba(255,79,163,0.7)','rgba(255,182,220,0.6)','rgba(224,170,255,0.6)','rgba(255,255,255,0.7)','rgba(157,78,221,0.6)'];
+  function spawnSparkle() {
+    const sp = document.createElement('div'); sp.className = 'sp';
+    const size = Math.random()*5+2;
+    sp.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:${Math.random()*30}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*6+4}s;animation-delay:${Math.random()*3}s;box-shadow:0 0 ${size*2}px ${colors[Math.floor(Math.random()*colors.length)]};`;
+    layer.appendChild(sp);
+    setTimeout(() => sp.remove(), (parseFloat(sp.style.animationDuration)+parseFloat(sp.style.animationDelay)+1)*1000);
+  }
+  setInterval(spawnSparkle, 350);
+})();
+
+/* ══════════════════════════════════════════
+   🎬 NETFLIX — SISTEMA DE VIDEOS
+══════════════════════════════════════════ */
+let allVideos = [];         // todos los archivos cargados
+let filteredVideos = [];    // resultado de búsqueda
+let currentPage = 1;
+const VIDEOS_PER_PAGE = 30; // 30 por página = 10 páginas para 300 videos
+
+function loadVideosFromFolder(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+
+  // Ordenar por nombre
+  files.sort((a, b) => a.name.localeCompare(b.name));
+
+  allVideos = files.map((file, i) => ({
+    file,
+    url: URL.createObjectURL(file),
+    name: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+    num: i + 1
+  }));
+
+  filteredVideos = [...allVideos];
+  currentPage = 1;
+  document.getElementById('videoCount').textContent = `${allVideos.length} videos cargados`;
+  renderNetflix();
+}
+
+function filterVideos() {
+  const q = document.getElementById('videoSearch').value.toLowerCase().trim();
+  filteredVideos = q
+    ? allVideos.filter(v => v.name.toLowerCase().includes(q))
+    : [...allVideos];
+  currentPage = 1;
+  renderNetflix();
+}
+
+function renderNetflix() {
+  const grid = document.getElementById('netflixGrid');
+  const pag = document.getElementById('netflixPagination');
+
+  if (!filteredVideos.length) {
+    grid.innerHTML = '<div class="netflix-empty"><span class="empty-icon">🔍</span>No se encontraron videos</div>';
+    pag.innerHTML = '';
+    return;
+  }
+
+  const totalPages = Math.ceil(filteredVideos.length / VIDEOS_PER_PAGE);
+  const start = (currentPage - 1) * VIDEOS_PER_PAGE;
+  const pageVideos = filteredVideos.slice(start, start + VIDEOS_PER_PAGE);
+
+  // Render cards
+  grid.innerHTML = pageVideos.map(v => `
+    <div class="ncard" onclick="openVideoModal('${v.url}','${escHtml(v.name)}')">
+      <div class="ncard-placeholder">🎬</div>
+      <div class="ncard-num">#${v.num}</div>
+      <div class="ncard-play">▶</div>
+      <div class="ncard-overlay">
+        <div class="ncard-name">${escHtml(v.name)}</div>
+        <div class="ncard-meta">💎 Premium</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Render pagination
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+
+  let pagHtml = '';
+  if (currentPage > 1) pagHtml += `<button class="npag-btn" onclick="goToPage(${currentPage-1})">‹ Ant</button>`;
+
+  // Show max 7 page buttons
+  const range = 3;
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= currentPage - range && i <= currentPage + range)) {
+      pagHtml += `<button class="npag-btn ${i===currentPage?'active':''}" onclick="goToPage(${i})">${i}</button>`;
+    } else if (i === currentPage - range - 1 || i === currentPage + range + 1) {
+      pagHtml += `<span class="npag-info">···</span>`;
+    }
+  }
+
+  if (currentPage < totalPages) pagHtml += `<button class="npag-btn" onclick="goToPage(${currentPage+1})">Sig ›</button>`;
+  pagHtml += `<span class="npag-info">${start+1}–${Math.min(start+VIDEOS_PER_PAGE, filteredVideos.length)} de ${filteredVideos.length}</span>`;
+  pag.innerHTML = pagHtml;
+}
+
+function goToPage(p) {
+  currentPage = p;
+  renderNetflix();
+  document.getElementById('netflix-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openVideoModal(url, name) {
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('modalVideo');
+  document.getElementById('modalVideoTitle').textContent = name;
+  video.src = url;
+  video.load();
+  video.play();
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('modalVideo');
+  video.pause();
+  video.src = '';
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Cerrar modal con ESC o clic fuera
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoModal(); });
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideoModal();
+});
+
+function escHtml(str) {
+  return str.replace(/'/g, "\'").replace(/"/g, '&quot;');
+}
+
+/* ══════════════════════════════════════════
+   🎵 REPRODUCTOR — CARGA DE CARPETA
+══════════════════════════════════════════ */
+let PLAYLIST = [];
+let currentTrack = 0;
+let isPlaying = false;
+let isShuffle = true; // Aleatorio por defecto
+let audio = null;
+let shuffleOrder = [];
+
+function loadAudioFolder(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+
+  // Construir playlist desde archivos
+  PLAYLIST = files.map((file, i) => ({
+    name: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+    artist: '♡ Federica Music',
+    emoji: ['🌸','💜','🌙','💎','🌹','✨','🦋','👑','🎵','🌟'][i % 10],
+    src: URL.createObjectURL(file),
+    ytLink: '#'
+  }));
+
+  // Barajar en orden aleatorio (Fisher-Yates)
+  shuffleOrder = [...Array(PLAYLIST.length).keys()];
+  for (let i = shuffleOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffleOrder[i], shuffleOrder[j]] = [shuffleOrder[j], shuffleOrder[i]];
+  }
+
+  currentTrack = 0;
+  isPlaying = false;
+  loadTrack();
+
+  // Mostrar confirmación
+  document.getElementById('playerArtist').textContent = `♡ ${PLAYLIST.length} canciones cargadas`;
+}
+
+function toggleShuffle() {
+  isShuffle = !isShuffle;
+  const btn = document.getElementById('shuffleBtn');
+  btn.classList.toggle('active', isShuffle);
+  btn.title = isShuffle ? 'Aleatorio: ON' : 'Aleatorio: OFF';
+}
+
+function getTrackIndex(pos) {
+  if (isShuffle && shuffleOrder.length === PLAYLIST.length) {
+    return shuffleOrder[pos % shuffleOrder.length];
+  }
+  return pos % PLAYLIST.length;
+}
+
+function buildPlaylist() {
+  const container = document.getElementById('playerPlaylist');
+  if (!PLAYLIST.length) return;
+  container.innerHTML = '';
+  PLAYLIST.forEach((track, i) => {
+    const item = document.createElement('div');
+    item.className = 'pl-item' + (i === getTrackIndex(currentTrack) ? ' active' : '');
+    item.innerHTML = `
+      <span class="pl-num">${i+1}</span>
+      <span class="pl-name">${track.name}</span>
+      <span class="pl-icon">${i === getTrackIndex(currentTrack) && isPlaying ? '▶' : '♡'}</span>
+    `;
+    item.onclick = () => {
+      // Find position in shuffle order
+      if (isShuffle) {
+        const pos = shuffleOrder.indexOf(i);
+        if (pos !== -1) currentTrack = pos;
+        else currentTrack = i;
+      } else { currentTrack = i; }
+      loadTrack(); togglePlay(true);
+    };
+    container.appendChild(item);
+  });
+}
+
+function loadTrack() {
+  if (!PLAYLIST.length) return;
+  const idx = getTrackIndex(currentTrack);
+  const track = PLAYLIST[idx];
+  document.getElementById('playerSongName').textContent = track.name;
+  document.getElementById('playerArtist').textContent = track.artist;
+  document.getElementById('playerDisc').textContent = track.emoji;
+  if (audio) { audio.pause(); audio = null; }
+  if (track.src) {
+    audio = new Audio(track.src);
+    audio.volume = parseFloat(document.getElementById('volSlider').value);
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('ended', nextTrack);
+    audio.addEventListener('loadedmetadata', () => {
+      document.getElementById('playerDuration').textContent = formatTime(audio.duration);
+    });
+  }
+  buildPlaylist();
+}
+
+function togglePlay(forcePlay) {
+  if (!PLAYLIST.length) return;
+  if (forcePlay === true) isPlaying = false;
+  if (!isPlaying) {
+    if (audio) audio.play().catch(()=>{});
+    document.getElementById('playerDisc').classList.add('playing');
+    document.getElementById('playBtn').textContent = '⏸';
+    isPlaying = true;
+  } else {
+    if (audio) audio.pause();
+    document.getElementById('playerDisc').classList.remove('playing');
+    document.getElementById('playBtn').textContent = '▶';
+    isPlaying = false;
+  }
+  buildPlaylist();
+}
+
+function nextTrack() {
+  if (!PLAYLIST.length) return;
+  currentTrack = (currentTrack + 1) % PLAYLIST.length;
+  loadTrack();
+  if (isPlaying) { isPlaying = false; togglePlay(true); }
+}
+function prevTrack() {
+  if (!PLAYLIST.length) return;
+  currentTrack = (currentTrack - 1 + PLAYLIST.length) % PLAYLIST.length;
+  loadTrack();
+  if (isPlaying) { isPlaying = false; togglePlay(true); }
+}
+
+function updateProgress() {
+  if (!audio) return;
+  const pct = (audio.currentTime / audio.duration) * 100 || 0;
+  document.getElementById('playerBarFill').style.width = pct + '%';
+  document.getElementById('playerCurrentTime').textContent = formatTime(audio.currentTime);
+}
+function seekAudio(e) {
+  if (!audio) return;
+  const bar = document.getElementById('playerBarTrack');
+  const pct = e.offsetX / bar.clientWidth;
+  audio.currentTime = pct * audio.duration;
+}
+function setVolume(v) { if (audio) audio.volume = parseFloat(v); }
+function formatTime(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s/60);
+  const sec = Math.floor(s%60);
+  return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+function minimizePlayer() { document.getElementById('music-player').classList.add('minimized'); }
+function expandPlayer() { document.getElementById('music-player').classList.remove('minimized'); }
+
+// Activar shuffle por defecto al cargar
+document.getElementById('shuffleBtn').classList.add('active');
+
+
+/* ══════════════════════════════════════════
+   📸 CARGA DE IMÁGENES DESDE USB
+   Distribuye las 30 fotos en las 27 posiciones
+══════════════════════════════════════════ */
+
+// IDs de cada imagen por sección
+const IMG_SLOTS = {
+  // Carrusel dorado (Bootstrap) — 3 slides
+  carouselGold: ['Federica Look 1', 'Federica Look 2', 'Federica Look 3'],
+  // Foto principal "Sobre Mí"
+  sobreMain: 'sobre-main-img',
+  // Swiper carrusel horizontal — 6 slides
+  swiperH: ['swiper-h-1','swiper-h-2','swiper-h-3','swiper-h-4','swiper-h-5','swiper-h-6'],
+  // Galería 3D coverflow — 7 slides
+  swiper3d: ['swiper-3d-1','swiper-3d-2','swiper-3d-3','swiper-3d-4','swiper-3d-5','swiper-3d-6','swiper-3d-7'],
+  // Grid galería premium — 5 items
+  grid: ['grid-img-1','grid-img-2','grid-img-3','grid-img-4','grid-img-5'],
+  // Momentos — 5 cards
+  momentos: ['momento-img-1','momento-img-2','momento-img-3','momento-img-4','momento-img-5']
+};
+
+function loadImagesFromUSB(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+
+  // Ordenar por nombre
+  files.sort((a, b) => a.name.localeCompare(b.name));
+
+  // Crear URLs de objeto
+  const urls = files.map(f => URL.createObjectURL(f));
+  let idx = 0;
+  const next = () => urls[idx++ % urls.length];
+
+  // ── Carrusel dorado Bootstrap ──────────────────────────────────────────
+  document.querySelectorAll('[alt="Federica Look 1"],[alt="Federica Look 2"],[alt="Federica Look 3"]')
+    .forEach(img => {
+      const u = next();
+      img.src = u;
+      img.style.display = '';
+      img.onerror = null;
+    });
+
+  // ── Foto principal Sobre Mí ────────────────────────────────────────────
+  const sobreImg = document.querySelector('.sobre-img-placeholder img');
+  if (sobreImg) {
+    sobreImg.src = next();
+    sobreImg.style.display = '';
+    sobreImg.onerror = null;
+    // Ocultar placeholder text
+    const ph = sobreImg.closest('.sobre-img-placeholder').querySelector('.placeholder-text');
+    if (ph) ph.style.display = 'none';
+  }
+
+  // ── Swiper carrusel horizontal (6 slides) ──────────────────────────────
+  document.querySelectorAll('.mySwiper .swiper-slide img').forEach(img => {
+    img.src = next();
+    img.style.display = '';
+    img.onerror = null;
+    // Ocultar placeholder
+    const ph = img.nextElementSibling;
+    if (ph && ph.classList.contains('slide-placeholder')) ph.style.opacity = '0';
+  });
+
+  // ── Galería 3D coverflow (7 slides) ───────────────────────────────────
+  document.querySelectorAll('.mySwiper3D .swiper-slide img').forEach(img => {
+    img.src = next();
+    img.style.display = '';
+    img.onerror = null;
+    const ph = img.nextElementSibling;
+    if (ph && ph.classList.contains('slide-3d-placeholder')) ph.style.opacity = '0';
+  });
+
+  // ── Grid galería premium (5 items) ────────────────────────────────────
+  document.querySelectorAll('.grid-galeria .grid-item img').forEach(img => {
+    img.src = next();
+    img.style.display = '';
+    img.onerror = null;
+    // Ocultar texto placeholder
+    const span = img.closest('.gi-inner').querySelector('span');
+    if (span) span.style.display = 'none';
+    const num = img.closest('.gi-inner').querySelector('.grid-num');
+    // keep number visible
+  });
+
+  // ── Momentos (5 cards) ────────────────────────────────────────────────
+  document.querySelectorAll('.momento-card > img').forEach(img => {
+    img.src = next();
+    img.style.display = '';
+    img.onerror = null;
+    // Ocultar placeholder
+    const ph = img.nextElementSibling;
+    if (ph && ph.classList.contains('momento-placeholder')) ph.style.display = 'none';
+  });
+
+  // ── Status ────────────────────────────────────────────────────────────
+  const total = files.length;
+  const status = document.getElementById('img-loader-status');
+  status.textContent = `✓ ${total} fotos cargadas en todas las secciones`;
+  status.classList.add('ok');
+
+  // Auto-ocultar barra después de 4 segundos
+  setTimeout(() => {
+    document.getElementById('img-loader-bar').classList.add('hidden');
+  }, 4000);
+}
+
+
+</script>
+</body>
+</html>
